@@ -111,7 +111,7 @@ details.more li{margin-bottom:8px}
 /* the clay video */
 .clay{scroll-margin-top:12px}
 /* The film is square. The strip under it keeps the player's buttons off the captions. */
-.clay video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:top;border:3px solid var(--ink);border-radius:18px;background:#13261C}
+.clay video{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:contain;object-position:top;border:3px solid var(--ink);border-radius:18px;background:#13261C}
 .clay video:fullscreen{object-position:center;border:0;border-radius:0}
 .clay .note{margin:10px 0 0;color:var(--muted)}
 .watch{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:inherit}
