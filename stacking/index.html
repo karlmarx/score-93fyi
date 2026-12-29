@@ -74,6 +74,7 @@ h2{font-size:2rem;margin:48px 0 12px}
   <p class="lede" data-off="sLede" data-on="sLedeB"></p>
   <p data-i="sWhat"></p>
   <p><b data-off="kServe" data-on="kBoth"></b><br><span data-off="kServeT" data-on="kBothT"></span></p>
+  <a class="watch" href="#video"><span data-i="vGo"></span></a>
 
   <h2 data-i="eH"></h2>
   <p data-i="eWho"></p>
@@ -112,6 +113,8 @@ h2{font-size:2rem;margin:48px 0 12px}
     <span><span data-i="swLabel"></span><small data-off="swOff" data-on="swOn"></small></span><i></i>
   </button>
 
+  <section class="clay" id="video"></section>
+
   <h2 data-i="cH"></h2>
   <div class="glance">
     <h3 data-off="kServe" data-on="kBoth"></h3>
@@ -132,6 +135,7 @@ function el(id){ return document.getElementById(id); }
 
 var court = PB.mountStackCourt(el("court"), answer), svg = court.svg;
 var flip = PB.mountFlip(el("flip"));
+PB.mountVideo(el("video"));
 PB.mountSituations(el("glance"), false);
 
 /* ---------- state ----------
