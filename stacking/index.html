@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-title="sTitle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stacking in pickleball doubles: which side now?</title>
+<meta name="description" content="Pickleball stacking, step by step: where you both line up, when you slide, and a game to practise it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared.css">
+<style>
+main{max-width:560px;margin:0 auto;padding:16px 20px 64px}
+h1{font-size:clamp(2.2rem,9.5vw,3.2rem);margin:18px 0 14px}
+h2{font-size:2rem;margin:48px 0 12px}
+.lede{font-size:1.15rem;font-weight:600}
+
+/* The card is one screen tall at most: score on top, court in the middle, buttons at the bottom. */
+.sim{display:flex;flex-direction:column;gap:8px;padding:12px;scroll-margin:8px;
+  height:calc(100vh - 16px);
+  height:min(calc(100svh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),720px)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border-width:1px;padding:8px 10px;line-height:1.2}
+.sim .seg button{min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.callout{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.call{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:2.2rem;line-height:1;white-space:nowrap}
+.call-label{font-size:.9rem;line-height:1.25;color:var(--muted)}
+.mine{text-align:right}
+.mine .tag{font-size:1.3rem;margin:3px 0 0;padding:2px 10px}
+.say{margin:0;min-height:3.9em;font-size:1rem;line-height:1.3;font-weight:600}
+/* French and Italian run to a fourth line on the narrowest phones. */
+@media (max-width:389px){ .say:lang(fr),.say:lang(it){min-height:5.2em} }
+.say b.ok{color:var(--ok)}
+.say b.bad{color:var(--bad)}
+
+/* Buttons, or the running score while you choose a spot, share one slot, so the court never jumps. */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:58px;align-items:stretch}
+.acts button{padding:6px 6px;font-size:.95rem;line-height:1.2}
+.acts .wide{grid-column:1 / -1}
+.acts p{margin:0;align-self:center;text-align:center;color:var(--muted);font-weight:500}
+.acts [hidden]{display:none}
+
+.name{font:800 14px "Barlow Condensed",sans-serif;fill:#fff;stroke:#13261C;stroke-width:3px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+.spot{cursor:pointer;outline:none}
+.spot text{font:800 20px "Barlow Condensed",sans-serif;fill:#fff;text-anchor:middle}
+.spot .name{font-size:14px}
+.spot:focus-visible rect{stroke:var(--ball);stroke-width:3}
+.miss{transition:none}
+
+.cheat{list-style:none;padding:0;margin:0 0 14px}
+.cheat li{padding:12px 0;border-top:1px solid var(--line)}
+.cheat b{display:block;font-weight:600}
+
+/* Short and wide (a phone on its side): court on the left, everything else beside it. */
+@media (max-height:520px){
+  .sim{height:auto}
+  .sim .court-box{flex:none;height:300px}
+}
+@media (max-height:520px) and (min-width:600px){
+  .sim{display:grid;grid-template-columns:minmax(220px,42%) 1fr;column-gap:16px;align-content:start}
+  .sim .court-box{grid-column:1;grid-row:1 / span 4;height:auto;min-height:0}
+  .sim > :not(.court-box){grid-column:2}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="navlink" href="/" data-keep-lang data-i="qBack"></a>
+    <nav class="langs" aria-label="Language">
+      <button data-lang="en" lang="en">EN</button>
+      <button data-lang="es" lang="es">ES</button>
+      <button data-lang="pt" lang="pt">PT</button>
+      <button data-lang="de" lang="de">DE</button>
+      <button data-lang="fr" lang="fr">FR</button>
+      <button data-lang="it" lang="it">IT</button>
+    </nav>
+  </div>
+
+  <h1 data-i="sH1"></h1>
+  <p class="lede" data-i="sLede"></p>
+  <p data-i="sWhat"></p>
+
+  <section class="card sim" id="sim">
+    <div class="seg" role="group" data-ia="sMode">
+      <button id="mSee" data-i="sSee"></button>
+      <button id="mPlay" data-i="sPlay"></button>
+    </div>
+    <div class="callout">
+      <div>
+        <div class="call-label" data-i="callLabel"></div>
+        <div class="call" id="call"></div>
+      </div>
+      <div class="mine">
+        <div class="call-label" data-i="sYour"></div>
+        <span id="par"></span>
+      </div>
+    </div>
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="court-box" id="court"></div>
+    <div class="acts" id="acts">
+      <p class="wide" id="tally"></p>
+      <button class="primary wide" id="go"></button>
+      <button class="primary" id="winUs" data-i="winUs"></button>
+      <button id="winThem" data-i="winThem"></button>
+    </div>
+  </section>
+
+  <h2 data-i="sWhen"></h2>
+  <div class="seg" role="group" data-ia="sWhen">
+    <button id="onServe" data-i="sOnServe"></button>
+    <button id="every" data-i="sEvery"></button>
+  </div>
+
+  <h2 data-i="sShort"></h2>
+  <ul class="cheat">
+    <li><b data-i="c1"></b><span data-i="c1t"></span></li>
+    <li><b data-i="c2"></b><span data-i="c2t"></span></li>
+    <li><b data-i="c3"></b><span data-i="c3t"></span></li>
+    <li><b data-i="c4"></b><span id="c4t"></span></li>
+  </ul>
+  <p class="muted" data-i="cNote"></p>
+
+  <a class="btn" href="/quiz/" data-keep-lang data-i="toQuiz"></a>
+</main>
+
+<script src="/shared.js"></script>
+<script>
+(function(){
+"use strict";
+var PB = window.PB, t = PB.t;
+function el(id){ return document.getElementById(id); }
+
+/* ---------- court: the shared one with room beside and behind it ---------- */
+var X = { left:70, right:170, offLeft:-14, offRight:254 };
+var SPOTS = [["left","spL",62],["right","spR",62],["offRight","spO",44]];
+var TOP = 200, H = 158, MID = 246;
+el("court").innerHTML =
+  '<svg viewBox="-48 0 336 366" role="group">'+
+  '<rect x="-48" width="336" height="366" rx="14" fill="var(--surround)"/>'+ PB.courtBase +
+  '<g id="them"><circle cx="70" cy="40" r="14" fill="var(--them)" stroke="#13261C" stroke-width="2.5"/>'+
+  '<circle cx="170" cy="40" r="14" fill="var(--them)" stroke="#13261C" stroke-width="2.5"/>'+
+  '<text class="name" x="120" y="45" data-i="them"></text></g>'+
+  '<g id="spots">'+ SPOTS.map(function(s){
+    var x = X[s[0]], w = s[0]==="offRight" ? 60 : 92, l = s[0]==="offRight" ? 224 : x - 46;
+    return '<g class="spot" data-spot="'+s[0]+'" tabindex="0" role="button" data-ia="'+s[1]+'">'+
+      '<rect x="'+l+'" y="'+TOP+'" width="'+w+'" height="'+H+'" rx="8" fill="rgba(255,255,255,.12)"/>'+
+      '<circle cx="'+x+'" cy="'+MID+'" r="19" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>'+
+      '<text x="'+x+'" y="'+(MID+7)+'">?</text><text class="name" x="'+x+'" y="'+(MID+38)+'" data-i="'+s[1]+'"></text></g>';
+  }).join("") +'</g>'+
+  '<g class="p miss" id="miss"><circle r="18" fill="none" stroke="#FF9C92" stroke-width="3" stroke-dasharray="4 4"/><path d="M-6 -6L6 6M6 -6L-6 6" stroke="#FF9C92" stroke-width="3" stroke-linecap="round"/></g>'+
+  '<g class="p" id="pB"><circle r="18" fill="#fff" stroke="#13261C"/><text class="name" y="32" data-i="sMate"></text></g>'+
+  '<g class="p" id="pA"><circle r="18" fill="var(--ball)" stroke="#13261C"/><text fill="#13261C" data-i="sMe"></text></g>'+
+  '<circle class="ball" id="ball" r="6" fill="var(--ball)" stroke="#13261C" stroke-width="1.5"/>'+
+  '</svg>';
+var svg = el("court").firstChild;
+function place(id, x, y){ el(id).style.transform = "translate("+x+"px,"+y+"px)"; }
+function show(id, on){ el(id).style.opacity = on ? 1 : 0; }
+
+/* ---------- state ----------
+   phase: line (everyone lined up, or "where do you stand?" in the game), told (answered), slid (after the hit). */
+var st, ev = "", mode = "see", every = false, phase = "line", guess = "", tally = { r:0, n:0 };
+function restart(){ st = PB.fresh(); ev = ""; phase = "line"; tally = { r:0, n:0 }; }
+restart();
+
+function words(p){
+  if(st.serving==="us") return t("serve" + (p.active==="A" ? "You" : "Mate") + (p.stack ? "Odd" : "Even"));
+  if(p.stack) return t(p.active==="A" ? "recvYouOdd" : "recvMateOdd");
+  return t(p.odd ? "recvOdd" : "recvEven");
+}
+function after(p){
+  if(!p.stack) return t(p.odd ? "goLeft" : "goRight");
+  return t("go" + (p.active==="A" ? "You" : "Mate") + (st.serving==="us" ? "Serve" : "Return"));
+}
+function lead(p){
+  var s = { "":"", in:"lIn", out:"xOutHead", point:"lPoint", theirs:"lTheirs", second:"lSecond" }[ev];
+  /* They stacked to serve, so at an odd score they are on the "wrong" sides when the serve is lost. */
+  return (s ? t(s) + " " : "") + (ev==="out" && p.odd && !every && mode==="see" ? t("lSwap") + " " : "");
+}
+function sayIt(p){
+  if(st.done) return t(st.us > st.them ? "sWin" : "sLose");
+  if(phase==="slid") return after(p);
+  if(phase==="told"){
+    var ok = guess === p.pre.A;
+    return '<b class="'+(ok ? "ok" : "bad")+'">'+t(ok ? "sYes" : "qWrong")+"</b> "+words(p);
+  }
+  if(mode==="play") return lead(p) + (st.serving==="us" ? t(p.active==="A" ? "wYou" : "wMate") : t("theyServe")+".") + " " + t("sAsk");
+  return lead(p) + words(p);
+}
+/* Before the hit: the server is behind the baseline, the receiver on it, the receiver's partner at the kitchen. */
+function yPre(p, who){ return st.serving==="us" ? 324 : (who===p.active ? 300 : 212); }
+
+function render(){
+  var p = PB.stackPlan(st, every), ask = mode==="play" && phase==="line" && !st.done, mine = st.serving==="us";
+  el("call").textContent = PB.callOf(st);
+  el("par").innerHTML = '<span class="tag '+(p.odd ? "odd" : "even")+'">'+st.us+" "+t(p.odd ? "odd" : "even")+"</span>";
+  el("say").innerHTML = sayIt(p);
+
+  ["A","B"].forEach(function(who){
+    var slid = phase==="slid", pos = slid ? p.post[who] : p.pre[who];
+    place("p"+who, X[pos], slid ? (mine ? 284 : 212) : yPre(p, who));
+    show("p"+who, !ask);
+  });
+  var off = X[guess], wrong = phase==="told" && guess !== p.pre.A;
+  if(wrong) place("miss", off, MID);
+  show("miss", wrong);
+  el("spots").style.display = ask ? "" : "none";
+
+  /* Serves go diagonally: from x to the mirror image of x. */
+  var from = mine ? X[p.pre[p.active]] : (PB.sideOf(st, st.server)==="right" ? 70 : 170);
+  if(phase==="slid") place("ball", 240 - from, mine ? 70 : 262);
+  else place("ball", from + (mine ? 24 : 20), mine ? 312 : 48);
+  show("ball", !st.done && !(ask && mine));
+
+  var over = st.done, one = over || (!ask && (phase!=="slid" || mode==="play"));
+  el("tally").hidden = !ask;
+  el("tally").textContent = tally.n ? t("qScore", tally) : t("sHint");
+  el("go").hidden = !one;
+  el("go").textContent = t(over ? "bNew" : phase==="slid" ? "bNext" : mine ? "bServe" : "bTheirs");
+  el("winUs").hidden = el("winThem").hidden = ask || one;
+
+  el("mSee").setAttribute("aria-pressed", mode==="see");
+  el("mPlay").setAttribute("aria-pressed", mode==="play");
+  el("onServe").setAttribute("aria-pressed", !every);
+  el("every").setAttribute("aria-pressed", every);
+  el("c4t").textContent = t(every ? "c4all" : "c4t");
+
+  var at = { left:"spL", right:"spR", offLeft:"spO", offRight:"spO" }, w = phase==="slid" ? p.post : p.pre;
+  svg.setAttribute("aria-label", ask ? t("sAsk") : t("sMe")+": "+t(at[w.A])+". "+t("sMate")+": "+t(at[w.B])+".");
+}
+
+/* Bring the whole card on screen, and keep keyboard focus on a button that is still there. */
+function update(focusOn){
+  render();
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try{ el("sim").scrollIntoView({block:"nearest", behavior:calm ? "auto" : "smooth"}); }catch(e){}
+  if(focusOn) try{ focusOn.focus({preventScroll:true}); }catch(e){}
+}
+function rally(w){
+  var was = st.serving, r = PB.step(st, w);
+  st = r.st; phase = "line"; guess = "";
+  ev = r.ev==="point" ? (w==="us" ? "point" : "theirs") : r.ev==="second" ? "second" : was==="us" ? "out" : "in";
+}
+el("go").onclick = function(){
+  if(st.done) restart();
+  else if(phase==="slid") rally(Math.random() < .55 ? "us" : "them");
+  else { phase = "slid"; update(mode==="see" ? el("winUs") : el("go")); return; }
+  update(el("go").hidden || mode==="play" ? svg.querySelector(".spot") : el("go"));
+};
+el("winUs").onclick = function(){ rally("us"); update(el("go")); };
+el("winThem").onclick = function(){ rally("them"); update(el("go")); };
+function answer(spot){
+  if(mode!=="play" || phase!=="line" || st.done) return;
+  guess = spot; phase = "told"; tally.n++;
+  if(spot === PB.stackPlan(st, every).pre.A) tally.r++;
+  update(el("go"));
+}
+Array.prototype.forEach.call(svg.querySelectorAll(".spot"), function(g){
+  g.onclick = function(){ answer(g.getAttribute("data-spot")); };
+  g.onkeydown = function(e){ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); answer(g.getAttribute("data-spot")); } };
+});
+el("mSee").onclick = function(){ mode = "see"; restart(); update(); };
+el("mPlay").onclick = function(){ mode = "play"; restart(); update(); };
+/* Changing when to stack keeps the score and lines the rally up again. */
+el("onServe").onclick = function(){ every = false; phase = "line"; render(); };
+el("every").onclick = function(){ every = true; phase = "line"; render(); };
+
+PB.initLang(render);
+})();
+</script>
+</body>
+</html>

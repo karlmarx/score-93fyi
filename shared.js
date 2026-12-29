@@ -1,4 +1,4 @@
-/* Shared by / and /quiz/: strings, language switching, the scoring rules and the court drawing. */
+/* Shared by /, /quiz/ and /stacking/: strings, language switching, the scoring rules and the court drawing. */
 window.PB = (function(){
 "use strict";
 
@@ -369,7 +369,378 @@ it:{
   rulesB:"<ol><li>Può fare punto solo la squadra al servizio.</li><li>Scambio vinto sul vostro servizio: un punto. Chi serve cambia lato con il compagno e serve di nuovo.</li><li>Scambio perso sul vostro servizio: nessun punto. Se ha perso il battitore 1, serve il compagno. Se ha perso il battitore 2, serve l'altra squadra (cambio servizio).</li><li>Dopo un cambio servizio, serve per primo chi si trova a destra. Ogni servizio va in diagonale.</li><li>La chiamata ha tre numeri: punteggio di chi serve, punteggio di chi risponde, numero del battitore. La partita inizia da 0-0-2 perché la prima squadra ha un solo battitore.</li><li>Si gioca a 11, con due punti di scarto.</li></ol>"
 }
 };
-Object.keys(EXTRA).forEach(function(l){ Object.keys(EXTRA[l]).forEach(function(k){ T[l][k] = EXTRA[l][k]; }); });
+/* Strings added with the stacking page. "You" is the player who started on the right. */
+var STACK = {
+en:{
+  navStack:"Stacking →",
+  toStack:"Learn stacking: which side now? →",
+  sTitle:"Stacking in pickleball doubles: which side now?",
+  sH1:"Stacking: which side now?",
+  sLede:"You started on the right. When your team serves, you always end up playing on the right.",
+  sWhat:"Stacking: you both line up on the same side. Once the ball is hit, you each slide to your spot.",
+  sMode:"See it or play it",
+  sSee:"See it",
+  sPlay:"Play it",
+  sYour:"Your score",
+  sMe:"You",
+  sMate:"Partner",
+  lIn:"Your team serves again.",
+  lPoint:"Your point!",
+  lTheirs:"Their point.",
+  lSecond:"Second server.",
+  lSwap:"Trade sides.",
+  wYou:"You serve.",
+  wMate:"Your partner serves.",
+  sAsk:"Where do you stand? Tap the court.",
+  sHint:"Three spots. Which one is yours?",
+  sYes:"Yes!",
+  serveYouEven:"You serve from the right. No stack needed.",
+  serveMateEven:"Your partner serves from the left. You are already on the right.",
+  serveYouOdd:"Stack! You serve from the left. Your partner waits just off the left side.",
+  serveMateOdd:"Stack! Your partner serves from the right. You wait just off the right side.",
+  recvYouOdd:"They serve. Stack! You return from the left. Your partner waits just off the left side.",
+  recvMateOdd:"They serve. Stack! Your partner returns from the right. You wait just off the right side.",
+  recvOdd:"They serve. Your score is odd, so you are on the left.",
+  recvEven:"They serve. Your score is even, so you are on the right.",
+  goRight:"No sliding. You play this rally on the right.",
+  goLeft:"No sliding. You play this rally on the left.",
+  goYouServe:"After your serve, slide right. Your partner steps in on the left.",
+  goMateServe:"After your partner's serve, step in on the right. Your partner slides left.",
+  goYouReturn:"After your return, slide right. Your partner steps in on the left.",
+  goMateReturn:"After your partner's return, step in on the right. Your partner slides left.",
+  bServe:"Hit the serve",
+  bTheirs:"They hit the serve",
+  bNext:"Next rally",
+  bNew:"New game",
+  sWin:"Game! Your team wins.",
+  sLose:"Game over. They win.",
+  spL:"Left",
+  spR:"Right",
+  spO:"Off court",
+  sWhen:"When do you stack?",
+  sOnServe:"Only when serving",
+  sEvery:"Every rally",
+  sShort:"The short version",
+  c1:"Your team serves, even",
+  c1t:"Line up as usual. You are on the right.",
+  c2:"Your team serves, odd",
+  c2t:"Stack. Your serve: start left, slide right. Partner's serve: wait off the right side, then step in.",
+  c3:"They serve, even",
+  c3t:"You are on the right.",
+  c4:"They serve, odd",
+  c4t:"You are on the left. Stay there for the rally.",
+  c4all:"Stack here too. Whoever returns stands in their box. After the return, you both slide.",
+  cNote:"Even or odd is always your own team's score."
+},
+es:{
+  navStack:"Stacking →",
+  toStack:"Aprende stacking: ¿de qué lado ahora? →",
+  sTitle:"Stacking en dobles de pickleball: ¿de qué lado ahora?",
+  sH1:"Stacking: ¿de qué lado ahora?",
+  sLede:"Empezaste a la derecha. Cuando saca tu equipo, siempre terminas jugando a la derecha.",
+  sWhat:"Stacking: los dos se colocan del mismo lado. Después del golpe, cada uno va a su lugar.",
+  sMode:"Míralo o juégalo",
+  sSee:"Míralo",
+  sPlay:"Juégalo",
+  sYour:"Su puntaje",
+  sMe:"Tú",
+  sMate:"Compañero",
+  lIn:"Vuelven a sacar ustedes.",
+  lPoint:"¡Punto de ustedes!",
+  lTheirs:"Punto de ellos.",
+  lSecond:"Segundo sacador.",
+  lSwap:"Cambien de lado.",
+  wYou:"Sacas tú.",
+  wMate:"Saca tu compañero.",
+  sAsk:"¿Dónde te paras? Toca la cancha.",
+  sHint:"Tres lugares. ¿Cuál es el tuyo?",
+  sYes:"¡Sí!",
+  serveYouEven:"Sacas desde la derecha. No hace falta stacking.",
+  serveMateEven:"Tu compañero saca desde la izquierda. Tú ya estás a la derecha.",
+  serveYouOdd:"¡Stacking! Sacas desde la izquierda. Tu compañero espera fuera, junto al lado izquierdo.",
+  serveMateOdd:"¡Stacking! Tu compañero saca desde la derecha. Tú esperas fuera, junto al lado derecho.",
+  recvYouOdd:"Sacan ellos. ¡Stacking! Devuelves desde la izquierda. Tu compañero espera fuera, a la izquierda.",
+  recvMateOdd:"Sacan ellos. ¡Stacking! Tu compañero devuelve desde la derecha. Tú esperas fuera, a la derecha.",
+  recvOdd:"Sacan ellos. Su puntaje es impar, así que estás a la izquierda.",
+  recvEven:"Sacan ellos. Su puntaje es par, así que estás a la derecha.",
+  goRight:"Nadie cambia. Juegas esta jugada a la derecha.",
+  goLeft:"Nadie cambia. Juegas esta jugada a la izquierda.",
+  goYouServe:"Después de tu saque, pasa a la derecha. Tu compañero entra por la izquierda.",
+  goMateServe:"Después del saque de tu compañero, entra por la derecha. Tu compañero pasa a la izquierda.",
+  goYouReturn:"Después de tu devolución, pasa a la derecha. Tu compañero entra por la izquierda.",
+  goMateReturn:"Después de la devolución de tu compañero, entra por la derecha. Tu compañero pasa a la izquierda.",
+  bServe:"Hacer el saque",
+  bTheirs:"Ellos sacan",
+  bNext:"Siguiente jugada",
+  bNew:"Partido nuevo",
+  sWin:"¡Partido! Gana tu equipo.",
+  sLose:"Fin del partido. Ganan ellos.",
+  spL:"Izquierda",
+  spR:"Derecha",
+  spO:"Fuera",
+  sWhen:"¿Cuándo hacen stacking?",
+  sOnServe:"Solo al sacar",
+  sEvery:"En cada jugada",
+  sShort:"En pocas palabras",
+  c1:"Sacan ustedes, par",
+  c1t:"Colóquense como siempre. Tú estás a la derecha.",
+  c2:"Sacan ustedes, impar",
+  c2t:"Stacking. Si sacas tú: empieza a la izquierda y pasa a la derecha. Si saca tu compañero: espera fuera, a la derecha, y entra.",
+  c3:"Sacan ellos, par",
+  c3t:"Estás a la derecha.",
+  c4:"Sacan ellos, impar",
+  c4t:"Estás a la izquierda. Quédate ahí toda la jugada.",
+  c4all:"Aquí también hay stacking. Quien devuelve se para en su cuadro. Después de la devolución, los dos van a su lado.",
+  cNote:"Par o impar es siempre el puntaje de su propio equipo."
+},
+pt:{
+  navStack:"Stacking →",
+  toStack:"Aprenda stacking: de que lado agora? →",
+  sTitle:"Stacking nas duplas de pickleball: de que lado agora?",
+  sH1:"Stacking: de que lado agora?",
+  sLede:"Você começou na direita. Quando a sua dupla saca, você sempre acaba jogando na direita.",
+  sWhat:"Stacking: os dois se posicionam do mesmo lado. Depois da batida, cada um vai para o seu lugar.",
+  sMode:"Veja ou jogue",
+  sSee:"Veja",
+  sPlay:"Jogue",
+  sYour:"Sua pontuação",
+  sMe:"Você",
+  sMate:"Parceiro",
+  lIn:"O saque volta para vocês.",
+  lPoint:"Ponto de vocês!",
+  lTheirs:"Ponto deles.",
+  lSecond:"Segundo sacador.",
+  lSwap:"Troquem de lado.",
+  wYou:"Você saca.",
+  wMate:"Seu parceiro saca.",
+  sAsk:"Onde você fica? Toque na quadra.",
+  sHint:"Três lugares. Qual é o seu?",
+  sYes:"Isso!",
+  serveYouEven:"Você saca da direita. Não precisa de stacking.",
+  serveMateEven:"Seu parceiro saca da esquerda. Você já está na direita.",
+  serveYouOdd:"Stacking! Você saca da esquerda. Seu parceiro espera fora da quadra, à esquerda.",
+  serveMateOdd:"Stacking! Seu parceiro saca da direita. Você espera fora da quadra, à direita.",
+  recvYouOdd:"Eles sacam. Stacking! Você devolve da esquerda. Seu parceiro espera fora da quadra, à esquerda.",
+  recvMateOdd:"Eles sacam. Stacking! Seu parceiro devolve da direita. Você espera fora da quadra, à direita.",
+  recvOdd:"Eles sacam. A pontuação de vocês é ímpar, então você fica na esquerda.",
+  recvEven:"Eles sacam. A pontuação de vocês é par, então você fica na direita.",
+  goRight:"Ninguém troca. Você joga este rali na direita.",
+  goLeft:"Ninguém troca. Você joga este rali na esquerda.",
+  goYouServe:"Depois do seu saque, vá para a direita. Seu parceiro entra pela esquerda.",
+  goMateServe:"Depois do saque do seu parceiro, entre pela direita. Seu parceiro vai para a esquerda.",
+  goYouReturn:"Depois da sua devolução, vá para a direita. Seu parceiro entra pela esquerda.",
+  goMateReturn:"Depois da devolução do seu parceiro, entre pela direita. Seu parceiro vai para a esquerda.",
+  bServe:"Sacar",
+  bTheirs:"Eles sacam",
+  bNext:"Próximo rali",
+  bNew:"Novo jogo",
+  sWin:"Fim de jogo! Sua dupla venceu.",
+  sLose:"Fim de jogo. Eles venceram.",
+  spL:"Esquerda",
+  spR:"Direita",
+  spO:"Fora",
+  sWhen:"Quando vocês fazem stacking?",
+  sOnServe:"Só no saque",
+  sEvery:"Em todo rali",
+  sShort:"Em poucas palavras",
+  c1:"Vocês sacam, par",
+  c1t:"Fiquem como sempre. Você está na direita.",
+  c2:"Vocês sacam, ímpar",
+  c2t:"Stacking. Se você saca: comece na esquerda e vá para a direita. Se o parceiro saca: espere fora, à direita, e entre.",
+  c3:"Eles sacam, par",
+  c3t:"Você está na direita.",
+  c4:"Eles sacam, ímpar",
+  c4t:"Você está na esquerda. Fique ali até o fim do rali.",
+  c4all:"Aqui também tem stacking. Quem devolve fica na sua área. Depois da devolução, cada um vai para o seu lado.",
+  cNote:"Par ou ímpar é sempre a pontuação da própria dupla."
+},
+de:{
+  navStack:"Stacking →",
+  toStack:"Stacking lernen: Welche Seite jetzt? →",
+  sTitle:"Stacking im Pickleball-Doppel: Welche Seite jetzt?",
+  sH1:"Stacking: Welche Seite jetzt?",
+  sLede:"Du hast rechts angefangen. Wenn euer Team aufschlägt, spielst du am Ende immer rechts.",
+  sWhat:"Stacking: Ihr stellt euch beide auf dieselbe Seite. Nach dem Schlag geht jeder auf seinen Platz.",
+  sMode:"Ansehen oder spielen",
+  sSee:"Ansehen",
+  sPlay:"Spielen",
+  sYour:"Euer Stand",
+  sMe:"Du",
+  sMate:"Partner",
+  lIn:"Ihr habt wieder Aufschlag.",
+  lPoint:"Euer Punkt!",
+  lTheirs:"Punkt für die Gegner.",
+  lSecond:"Zweiter Aufschlag.",
+  lSwap:"Tauscht die Seiten.",
+  wYou:"Du schlägst auf.",
+  wMate:"Dein Partner schlägt auf.",
+  sAsk:"Wo stehst du? Tippe aufs Feld.",
+  sHint:"Drei Plätze. Welcher ist deiner?",
+  sYes:"Ja!",
+  serveYouEven:"Du schlägst von rechts auf. Kein Stacking nötig.",
+  serveMateEven:"Dein Partner schlägt von links auf. Du stehst schon rechts.",
+  serveYouOdd:"Stacking! Du schlägst von links auf. Dein Partner wartet links neben dem Feld.",
+  serveMateOdd:"Stacking! Dein Partner schlägt von rechts auf. Du wartest rechts neben dem Feld.",
+  recvYouOdd:"Gegner schlagen auf. Stacking! Du nimmst links an. Dein Partner wartet links neben dem Feld.",
+  recvMateOdd:"Gegner schlagen auf. Stacking! Dein Partner nimmt rechts an. Du wartest rechts neben dem Feld.",
+  recvOdd:"Gegner schlagen auf. Euer Stand ist ungerade, also stehst du links.",
+  recvEven:"Gegner schlagen auf. Euer Stand ist gerade, also stehst du rechts.",
+  goRight:"Kein Wechsel. Du spielst diesen Ballwechsel rechts.",
+  goLeft:"Kein Wechsel. Du spielst diesen Ballwechsel links.",
+  goYouServe:"Nach deinem Aufschlag gehst du nach rechts. Dein Partner kommt links ins Feld.",
+  goMateServe:"Nach dem Aufschlag deines Partners kommst du rechts ins Feld. Dein Partner geht nach links.",
+  goYouReturn:"Nach deinem Return gehst du nach rechts. Dein Partner kommt links ins Feld.",
+  goMateReturn:"Nach dem Return deines Partners kommst du rechts ins Feld. Dein Partner geht nach links.",
+  bServe:"Aufschlagen",
+  bTheirs:"Gegner schlagen auf",
+  bNext:"Nächster Ballwechsel",
+  bNew:"Neues Spiel",
+  sWin:"Spiel! Euer Team gewinnt.",
+  sLose:"Spiel vorbei. Die Gegner gewinnen.",
+  spL:"Links",
+  spR:"Rechts",
+  spO:"Draußen",
+  sWhen:"Wann macht ihr Stacking?",
+  sOnServe:"Nur bei Aufschlag",
+  sEvery:"Immer",
+  sShort:"Kurz gesagt",
+  c1:"Ihr schlagt auf, gerade",
+  c1t:"Stellt euch normal auf. Du stehst rechts.",
+  c2:"Ihr schlagt auf, ungerade",
+  c2t:"Stacking. Schlägst du auf: links starten, dann nach rechts. Schlägt dein Partner auf: rechts neben dem Feld warten, dann rein.",
+  c3:"Gegner schlagen auf, gerade",
+  c3t:"Du stehst rechts.",
+  c4:"Gegner schlagen auf, ungerade",
+  c4t:"Du stehst links. Bleib dort, bis der Ballwechsel vorbei ist.",
+  c4all:"Auch hier Stacking. Wer annimmt, steht in seinem Feld. Nach dem Return geht jeder auf seine Seite.",
+  cNote:"Gerade oder ungerade: Es zählt immer der Stand eures eigenen Teams."
+},
+fr:{
+  navStack:"Stacking →",
+  toStack:"Apprendre le stacking : quel côté ? →",
+  sTitle:"Le stacking au pickleball en double : quel côté maintenant ?",
+  sH1:"Stacking : quel côté maintenant ?",
+  sLede:"Vous avez commencé à droite. Quand votre équipe sert, vous finissez toujours par jouer à droite.",
+  sWhat:"Le stacking : vous vous placez tous les deux du même côté. Après la frappe, chacun rejoint sa place.",
+  sMode:"Voir ou jouer",
+  sSee:"Voir",
+  sPlay:"Jouer",
+  sYour:"Votre score",
+  sMe:"Vous",
+  sMate:"Partenaire",
+  lIn:"Le service revient à votre équipe.",
+  lPoint:"Votre point !",
+  lTheirs:"Leur point.",
+  lSecond:"Deuxième serveur.",
+  lSwap:"Changez de côté.",
+  wYou:"C'est vous qui servez.",
+  wMate:"Votre partenaire sert.",
+  sAsk:"Où vous placez-vous ? Touchez le terrain.",
+  sHint:"Trois places. Laquelle est la vôtre ?",
+  sYes:"Oui !",
+  serveYouEven:"Vous servez depuis la droite. Pas besoin de stacking.",
+  serveMateEven:"Votre partenaire sert depuis la gauche. Vous êtes déjà à droite.",
+  serveYouOdd:"Stacking ! Vous servez depuis la gauche. Votre partenaire attend hors du terrain, à gauche.",
+  serveMateOdd:"Stacking ! Votre partenaire sert depuis la droite. Vous attendez hors du terrain, à droite.",
+  recvYouOdd:"Ils servent. Stacking ! Vous retournez depuis la gauche. Votre partenaire attend hors du terrain, à gauche.",
+  recvMateOdd:"Ils servent. Stacking ! Votre partenaire retourne depuis la droite. Vous attendez hors du terrain, à droite.",
+  recvOdd:"Ils servent. Votre score est impair, donc vous êtes à gauche.",
+  recvEven:"Ils servent. Votre score est pair, donc vous êtes à droite.",
+  goRight:"Personne ne change. Vous jouez cet échange à droite.",
+  goLeft:"Personne ne change. Vous jouez cet échange à gauche.",
+  goYouServe:"Après votre service, passez à droite. Votre partenaire entre à gauche.",
+  goMateServe:"Après le service de votre partenaire, entrez à droite. Votre partenaire passe à gauche.",
+  goYouReturn:"Après votre retour, passez à droite. Votre partenaire entre à gauche.",
+  goMateReturn:"Après le retour de votre partenaire, entrez à droite. Votre partenaire passe à gauche.",
+  bServe:"Servir",
+  bTheirs:"Ils servent",
+  bNext:"Échange suivant",
+  bNew:"Nouvelle partie",
+  sWin:"Partie ! Votre équipe gagne.",
+  sLose:"Partie terminée. Ils gagnent.",
+  spL:"Gauche",
+  spR:"Droite",
+  spO:"Dehors",
+  sWhen:"Quand faire du stacking ?",
+  sOnServe:"Au service seulement",
+  sEvery:"À chaque échange",
+  sShort:"En bref",
+  c1:"Votre équipe sert, pair",
+  c1t:"Placez-vous comme d'habitude. Vous êtes à droite.",
+  c2:"Votre équipe sert, impair",
+  c2t:"Stacking. Vous servez : partez de la gauche, passez à droite. Votre partenaire sert : attendez dehors, à droite, puis entrez.",
+  c3:"Ils servent, pair",
+  c3t:"Vous êtes à droite.",
+  c4:"Ils servent, impair",
+  c4t:"Vous êtes à gauche. Restez-y pendant tout l'échange.",
+  c4all:"Stacking ici aussi. Celui qui retourne se place dans son carré. Après le retour, chacun rejoint son côté.",
+  cNote:"Pair ou impair : c'est toujours le score de votre propre équipe."
+},
+it:{
+  navStack:"Stacking →",
+  toStack:"Impara lo stacking: da che lato ora? →",
+  sTitle:"Lo stacking nel pickleball in doppio: da che lato ora?",
+  sH1:"Stacking: da che lato ora?",
+  sLede:"Hai iniziato a destra. Quando serve la tua squadra, finisci sempre per giocare a destra.",
+  sWhat:"Stacking: vi mettete tutti e due dallo stesso lato. Dopo il colpo, ognuno va al suo posto.",
+  sMode:"Guarda o gioca",
+  sSee:"Guarda",
+  sPlay:"Gioca",
+  sYour:"Il vostro punteggio",
+  sMe:"Tu",
+  sMate:"Compagno",
+  lIn:"Il servizio torna a voi.",
+  lPoint:"Punto vostro!",
+  lTheirs:"Punto loro.",
+  lSecond:"Secondo battitore.",
+  lSwap:"Scambiatevi di lato.",
+  wYou:"Servi tu.",
+  wMate:"Serve il tuo compagno.",
+  sAsk:"Dove ti metti? Tocca il campo.",
+  sHint:"Tre posti. Qual è il tuo?",
+  sYes:"Sì!",
+  serveYouEven:"Servi da destra. Lo stacking non serve.",
+  serveMateEven:"Il tuo compagno serve da sinistra. Tu sei già a destra.",
+  serveYouOdd:"Stacking! Servi da sinistra. Il tuo compagno aspetta fuori dal campo, a sinistra.",
+  serveMateOdd:"Stacking! Il tuo compagno serve da destra. Tu aspetti fuori dal campo, a destra.",
+  recvYouOdd:"Servono loro. Stacking! Rispondi da sinistra. Il tuo compagno aspetta fuori dal campo, a sinistra.",
+  recvMateOdd:"Servono loro. Stacking! Il tuo compagno risponde da destra. Tu aspetti fuori dal campo, a destra.",
+  recvOdd:"Servono loro. Il vostro punteggio è dispari, quindi sei a sinistra.",
+  recvEven:"Servono loro. Il vostro punteggio è pari, quindi sei a destra.",
+  goRight:"Nessuno si sposta. Giochi questo scambio a destra.",
+  goLeft:"Nessuno si sposta. Giochi questo scambio a sinistra.",
+  goYouServe:"Dopo il tuo servizio, vai a destra. Il tuo compagno entra da sinistra.",
+  goMateServe:"Dopo il servizio del tuo compagno, entra da destra. Il tuo compagno va a sinistra.",
+  goYouReturn:"Dopo la tua risposta, vai a destra. Il tuo compagno entra da sinistra.",
+  goMateReturn:"Dopo la risposta del tuo compagno, entra da destra. Il tuo compagno va a sinistra.",
+  bServe:"Servi",
+  bTheirs:"Servono loro",
+  bNext:"Prossimo scambio",
+  bNew:"Nuova partita",
+  sWin:"Partita! Vince la tua squadra.",
+  sLose:"Partita finita. Vincono loro.",
+  spL:"Sinistra",
+  spR:"Destra",
+  spO:"Fuori",
+  sWhen:"Quando fate stacking?",
+  sOnServe:"Solo al servizio",
+  sEvery:"A ogni scambio",
+  sShort:"In breve",
+  c1:"Servite voi, pari",
+  c1t:"Mettetevi come al solito. Tu sei a destra.",
+  c2:"Servite voi, dispari",
+  c2t:"Stacking. Se servi tu: parti da sinistra e vai a destra. Se serve il compagno: aspetta fuori, a destra, poi entra.",
+  c3:"Servono loro, pari",
+  c3t:"Sei a destra.",
+  c4:"Servono loro, dispari",
+  c4t:"Sei a sinistra. Resta lì per tutto lo scambio.",
+  c4all:"Stacking anche qui. Chi risponde sta nel suo riquadro. Dopo la risposta, ognuno va dal suo lato.",
+  cNote:"Pari o dispari è sempre il punteggio della vostra squadra."
+}
+};
+[EXTRA, STACK].forEach(function(set){
+  Object.keys(set).forEach(function(l){ Object.keys(set[l]).forEach(function(k){ T[l][k] = set[l][k]; }); });
+});
 
 /* ---------- language ---------- */
 var lang = "en", listeners = [];
@@ -393,7 +764,7 @@ function setLang(l){
   each("[data-ih]", function(el){ el.innerHTML = t(el.getAttribute("data-ih")); });
   each("[data-ia]", function(el){ el.setAttribute("aria-label", t(el.getAttribute("data-ia"))); });
   each(".langs button", function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang); });
-  /* Links between the two pages carry the language, in case storage is blocked. */
+  /* Links between the pages carry the language, in case storage is blocked. */
   each("a[data-keep-lang]", function(a){ a.setAttribute("href", a.getAttribute("href").split("?")[0] + "?lang=" + lang); });
   try{ localStorage.setItem("lang", lang); }catch(e){}
   try{ var u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); }catch(e){}
@@ -429,6 +800,19 @@ function step(s, w){
   return { st:n, ev:ev };
 }
 
+/* Stacking, for A (started on the right) and B. A wants to play the right side whenever the pair stacks.
+   Only the server and the receiver have a set spot, so the other player may wait off the court beside them.
+   every: stack on every rally, not only when serving. pre: where both line up. post: where both play. */
+function stackPlan(s, every){
+  var box = sideOf(s, "A"), odd = box === "left";
+  var active = s.serving==="us" ? s.server : (box === sideOf(s, s.server) ? "A" : "B");
+  var stack = odd && (s.serving==="us" || !!every);
+  var pre = { A:box, B:odd ? "right" : "left" };
+  if(stack) pre[partner[active]] = active==="A" ? "offLeft" : "offRight";
+  var post = stack || !odd ? { A:"right", B:"left" } : { A:"left", B:"right" };
+  return { active:active, odd:odd, stack:stack, pre:pre, post:post };
+}
+
 /* ---------- court ---------- */
 var POS = { us:{right:[170,244],left:[70,244]}, them:{right:[70,78],left:[170,78]} };
 function startMark(team, key, labelY, colour){
@@ -447,9 +831,8 @@ function ghostMark(team){
 function player(p, fill){
   return '<g class="p" data-p="'+p+'"><circle r="16" fill="'+fill+'" stroke="#13261C"/><text fill="#13261C">'+p+'</text></g>';
 }
-var COURT =
-  '<svg class="court" viewBox="0 0 240 320" role="img">'+
-  '<rect width="240" height="320" rx="14" fill="var(--surround)"/>'+
+/* The court itself: surface, kitchen, lines and net. */
+var COURT_BASE =
   '<rect x="20" y="14" width="200" height="292" fill="var(--court)"/>'+
   '<rect x="20" y="130" width="200" height="60" fill="var(--kitchen)"/>'+
   '<g stroke="#fff" stroke-width="2" fill="none">'+
@@ -458,7 +841,11 @@ var COURT =
     '<line x1="120" y1="14" x2="120" y2="130"/><line x1="120" y1="190" x2="120" y2="306"/>'+
   '</g>'+
   '<line x1="10" y1="160" x2="230" y2="160" stroke="#fff" stroke-width="4"/>'+
-  '<line x1="10" y1="160" x2="230" y2="160" stroke="#13261C" stroke-width="1.5" stroke-dasharray="3 3"/>'+
+  '<line x1="10" y1="160" x2="230" y2="160" stroke="#13261C" stroke-width="1.5" stroke-dasharray="3 3"/>';
+var COURT =
+  '<svg class="court" viewBox="0 0 240 320" role="img">'+
+  '<rect width="240" height="320" rx="14" fill="var(--surround)"/>'+
+  COURT_BASE+
   '<text class="side-tag" x="213" y="300" text-anchor="end" data-i="yourRight"></text>'+
   '<text class="side-tag" x="27" y="27" data-i="theirRight"></text>'+
   startMark("us", "aStart", 279, "var(--ball)") + startMark("them", "cStart", 49, "var(--them)")+
@@ -507,5 +894,5 @@ function mountCourt(box){
   return { draw:draw };
 }
 
-return { t:t, initLang:initLang, partner:partner, teamOf:teamOf, other:other, fresh:fresh, copy:copy, sideOf:sideOf, callOf:callOf, step:step, mountCourt:mountCourt };
+return { t:t, initLang:initLang, partner:partner, teamOf:teamOf, other:other, fresh:fresh, copy:copy, sideOf:sideOf, callOf:callOf, step:step, stackPlan:stackPlan, courtBase:COURT_BASE, mountCourt:mountCourt };
 })();
