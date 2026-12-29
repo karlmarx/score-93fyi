@@ -66,6 +66,7 @@ h2{font-size:2rem;margin:36px 0 12px}
   <h1 data-off="kServe" data-on="kBoth"></h1>
   <p class="lede" data-off="sLede" data-on="sLedeB"></p>
   <p data-off="kServeT" data-on="kBothT"></p>
+  <a class="watch" href="#video"><span data-i="vGo"></span></a>
 
   <h2 data-i="eH"></h2>
   <p data-i="eWho"></p>
@@ -98,6 +99,8 @@ h2{font-size:2rem;margin:36px 0 12px}
   <button class="switch" id="returns" role="switch" aria-checked="false">
     <span><span data-i="swLabel"></span><small data-off="swOff" data-on="swOn"></small></span><i></i>
   </button>
+
+  <section class="clay" id="video"></section>
   <a class="btn full" href="/stacking/" data-keep-lang data-i="toFull"></a>
 </main>
 
@@ -109,6 +112,7 @@ var PB = window.PB, t = PB.t;
 function el(id){ return document.getElementById(id); }
 
 var flip = PB.mountFlip(el("flip"));
+PB.mountVideo(el("video"));
 PB.mountSituations(el("glance"), true);
 
 /* ---------- game ----------

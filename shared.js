@@ -388,6 +388,11 @@ en:{
   kServeT:"Stack only when your team serves. When they serve, nobody slides.",
   kBothT:"Stack when your team serves, and when they serve too.",
   swLabel:"Also stack when they serve",
+  vH:"Watch it in 30 seconds",
+  vGo:"Watch the 30-second video",
+  vD:"Clay player 2 is the Even player, clay player 1 is the Odd player. When your score is odd and your team serves, both line up on the server's side, then one slides after the serve. When they serve, nobody slides. No sound.",
+  vDb:"This video shows serve-only stacking, so nobody slides when they serve. With the switch above on, you stack then too. No sound.",
+  vA:"Clay video of serve-only stacking, 30 seconds, no sound",
   swOff:"Off: serve-only stacking",
   swOn:"On: return stacking too",
   pEven:"Even player",
@@ -487,6 +492,11 @@ es:{
   kServeT:"Solo hay stacking cuando saca tu equipo. Cuando sacan ellos, nadie cambia.",
   kBothT:"Hay stacking cuando saca tu equipo y también cuando sacan ellos.",
   swLabel:"Stacking también cuando sacan ellos",
+  vH:"Míralo en 30 segundos",
+  vGo:"Ver el video de 30 segundos",
+  vD:"La figura 2 es el jugador par y la figura 1 es el impar. Si tu puntaje es impar y saca tu equipo, los dos se ponen del lado del que saca y, después del saque, uno se cambia. Cuando sacan ellos, nadie se cambia. Sin sonido, con texto en inglés.",
+  vDb:"Este video muestra el stacking solo al sacar, así que nadie se cambia cuando sacan ellos. Con el interruptor de arriba activado, también hacen stacking en ese caso. Sin sonido, con texto en inglés.",
+  vA:"Video de plastilina sobre el stacking solo al sacar, 30 segundos, sin sonido",
   swOff:"No: solo al sacar",
   swOn:"Sí: también al devolver",
   pEven:"Jugador par",
@@ -586,6 +596,11 @@ pt:{
   kServeT:"Só há stacking quando a sua dupla saca. Quando eles sacam, ninguém troca.",
   kBothT:"Há stacking quando a sua dupla saca e também quando eles sacam.",
   swLabel:"Stacking também quando eles sacam",
+  vH:"Veja em 30 segundos",
+  vGo:"Ver o vídeo de 30 segundos",
+  vD:"O boneco 2 é o jogador par e o boneco 1 é o ímpar. Quando a sua pontuação é ímpar e o seu time saca, os dois ficam do lado de quem saca e, depois do saque, um troca. Quando eles sacam, ninguém troca. Sem som, com texto em inglês.",
+  vDb:"Este vídeo mostra o stacking só no saque, então ninguém troca quando eles sacam. Com a opção acima ligada, vocês também fazem stacking nessa hora. Sem som, com texto em inglês.",
+  vA:"Vídeo de massinha sobre o stacking só no saque, 30 segundos, sem som",
   swOff:"Não: só no saque",
   swOn:"Sim: também na devolução",
   pEven:"Jogador par",
@@ -685,6 +700,11 @@ de:{
   kServeT:"Stacking nur, wenn euer Team aufschlägt. Schlagen die Gegner auf, wechselt niemand.",
   kBothT:"Stacking, wenn euer Team aufschlägt, und auch, wenn die Gegner aufschlagen.",
   swLabel:"Stacking auch, wenn die Gegner aufschlagen",
+  vH:"In 30 Sekunden ansehen",
+  vGo:"Das 30-Sekunden-Video ansehen",
+  vD:"Figur 2 ist Spieler Gerade, Figur 1 ist Spieler Ungerade. Ist euer Punktestand ungerade und euer Team schlägt auf, stehen beide auf der Seite des Aufschlägers, und nach dem Aufschlag wechselt einer. Schlagen die Gegner auf, wechselt niemand. Ohne Ton, Text auf Englisch.",
+  vDb:"Dieses Video zeigt Stacking nur bei Aufschlag, darum wechselt niemand, wenn die Gegner aufschlagen. Ist der Schalter oben an, stackt ihr auch dann. Ohne Ton, Text auf Englisch.",
+  vA:"Knetvideo zum Stacking nur bei Aufschlag, 30 Sekunden, ohne Ton",
   swOff:"Aus: nur bei Aufschlag",
   swOn:"An: auch beim Return",
   pEven:"Spieler Gerade",
@@ -784,6 +804,11 @@ fr:{
   kServeT:"Stacking seulement quand votre équipe sert. Quand ils servent, personne ne change.",
   kBothT:"Stacking quand votre équipe sert, et aussi quand ils servent.",
   swLabel:"Stacking aussi quand ils servent",
+  vH:"À voir en 30 secondes",
+  vGo:"Voir la vidéo de 30 secondes",
+  vD:"La figurine 2 est le joueur pair, la figurine 1 est le joueur impair. Quand votre score est impair et que votre équipe sert, les deux se placent du côté du serveur, puis l'un change après le service. Quand ils servent, personne ne change. Sans son, texte en anglais.",
+  vDb:"Cette vidéo montre le stacking au service seulement, donc personne ne change quand ils servent. Avec l'option ci-dessus activée, vous faites aussi le stacking à ce moment-là. Sans son, texte en anglais.",
+  vA:"Vidéo en pâte à modeler sur le stacking au service seulement, 30 secondes, sans son",
   swOff:"Non : au service seulement",
   swOn:"Oui : au retour aussi",
   pEven:"Joueur pair",
@@ -883,6 +908,11 @@ it:{
   kServeT:"Stacking solo quando serve la tua squadra. Quando servono loro, nessuno si sposta.",
   kBothT:"Stacking quando serve la tua squadra e anche quando servono loro.",
   swLabel:"Stacking anche quando servono loro",
+  vH:"Guardalo in 30 secondi",
+  vGo:"Guarda il video di 30 secondi",
+  vD:"Il pupazzo 2 è il giocatore pari, il pupazzo 1 è il dispari. Quando il vostro punteggio è dispari e serve la tua squadra, tutti e due si mettono dal lato di chi serve e, dopo il servizio, uno si sposta. Quando servono loro, nessuno si sposta. Senza audio, testo in inglese.",
+  vDb:"Questo video mostra lo stacking solo al servizio, quindi nessuno si sposta quando servono loro. Con l'opzione qui sopra attiva, fate stacking anche in quel caso. Senza audio, testo in inglese.",
+  vA:"Video in plastilina sullo stacking solo al servizio, 30 secondi, senza audio",
   swOff:"No: solo al servizio",
   swOn:"Sì: anche in risposta",
   pEven:"Giocatore pari",
@@ -1247,6 +1277,13 @@ function mountFlip(box){
   b[1].onclick = function(){ if(n < 21) n++; render(); };
   return render;
 }
+/* The clay video. It always shows serve-only stacking, so its text changes with the switch.
+   Nothing but the still picture loads until someone presses play. Put it in the page before initLang. */
+function mountVideo(box){
+  box.innerHTML = '<h2 data-i="vH"></h2><video controls muted playsinline preload="none" width="1080" height="1080" '+
+    'poster="/media/serve-only-stacking.jpg" src="/media/serve-only-stacking.mp4" data-ia="vA"></video>'+
+    '<p class="note" data-off="vD" data-on="vDb"></p>';
+}
 /* What depends on the return-stacking switch: the switch itself, texts with data-off (serve-only) and data-on
    (returns too), and the situation that only exists in serve-only. */
 function modeText(on){
@@ -1255,5 +1292,5 @@ function modeText(on){
   each('[role="switch"]', function(el){ el.setAttribute("aria-checked", on); });
 }
 
-return { t:t, initLang:initLang, partner:partner, teamOf:teamOf, other:other, fresh:fresh, copy:copy, sideOf:sideOf, callOf:callOf, step:step, stackPlan:stackPlan, courtBase:COURT_BASE, mountCourt:mountCourt, mountStackCourt:mountStackCourt, mountSituations:mountSituations, mountFlip:mountFlip, modeText:modeText };
+return { t:t, initLang:initLang, partner:partner, teamOf:teamOf, other:other, fresh:fresh, copy:copy, sideOf:sideOf, callOf:callOf, step:step, stackPlan:stackPlan, courtBase:COURT_BASE, mountCourt:mountCourt, mountStackCourt:mountStackCourt, mountSituations:mountSituations, mountFlip:mountFlip, mountVideo:mountVideo, modeText:modeText };
 })();
