@@ -197,6 +197,8 @@ function render(){
   el("par").innerHTML = '<span class="tag '+(p.odd ? "odd" : "even")+'">'+st.us+" "+t(p.odd ? "odd" : "even")+"</span>";
   el("say").innerHTML = sayIt(p);
 
+  /* While you choose, players vanish at once and move unseen. Fading and sliding would give the answer away. */
+  ["pA","pB","ball"].forEach(function(id){ el(id).style.transition = ask && (id !== "ball" || mine) ? "none" : ""; });
   ["A","B"].forEach(function(who){
     var slid = phase==="slid", pos = slid ? p.post[who] : p.pre[who];
     place("p"+who, X[pos], slid ? (mine ? 284 : 212) : yPre(p, who));
