@@ -1283,7 +1283,7 @@ function mountFlip(box){
 function mountVideo(box){
   box.innerHTML = '<button type="button" class="still" data-ia="vGo"><img src="/media/clay-still.jpg" width="840" height="472" alt="" fetchpriority="high">'+
     '<span class="tip" data-i="vH"></span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M25 18.5v27L47 32z"/></svg></button>'+
-    '<video hidden muted playsinline preload="none" width="1080" height="1080" src="/media/serve-only-stacking.mp4" data-ia="vA"></video>'+
+    '<video hidden muted playsinline preload="none" width="1080" height="1080" src="/media/serve-only-stacking-3.mp4" data-ia="vA"></video>'+
     '<p class="note" data-off="vD" data-on="vDb"></p>';
   var still = box.querySelector(".still"), v = box.querySelector("video");
   still.onclick = function(){
