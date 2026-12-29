@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-title="rTitle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serve-only stacking: the right-side player</title>
+<meta name="description" content="Pictures and a quick game: where the right-side player stands in serve-only stacking.">
+<meta property="og:title" content="Serve-only stacking: the right-side player">
+<meta property="og:description" content="Where do I stand? Pictures and a quick game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared.css">
+<style>
+main{max-width:560px;margin:0 auto;padding:16px 20px 64px}
+.topbar{justify-content:flex-end}
+.for{margin:14px 0 2px;font-weight:600;color:var(--muted)}
+h1{font-size:clamp(2.2rem,9.5vw,3.2rem);margin:0 0 10px}
+h2{font-size:2rem;margin:36px 0 12px}
+.lede{font-size:1.15rem;line-height:1.4;font-weight:600;margin-bottom:8px}
+
+.why{margin-top:12px}
+
+/* The game is one screen tall at most, so the question, the court and the button are visible together. */
+.sim{display:flex;flex-direction:column;gap:8px;padding:12px;scroll-margin:8px;
+  height:calc(100vh - 16px);
+  height:min(calc(100svh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),680px)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.facts small{display:block;font-size:.9rem;line-height:1.2;color:var(--muted);margin-bottom:3px}
+.facts .tag{font-size:1.6rem;padding:2px 12px;margin:0}
+.facts .srv{font:800 1.45rem/1.1 "Barlow Condensed",sans-serif}
+.say{margin:0;min-height:3.9em;font-size:1rem;line-height:1.3;font-weight:600}
+.say b.ok{color:var(--ok)}
+.say b.bad{color:var(--bad)}
+.act{display:grid;min-height:52px}
+.act p{margin:0;align-self:center;text-align:center;color:var(--muted);font-weight:500}
+.act [hidden]{display:none}
+.full{margin-top:24px}
+
+/* Short and wide (a phone on its side): court on the left, everything else beside it. */
+@media (max-height:520px){
+  .sim{height:auto}
+  .sim .court-box{flex:none;height:300px}
+}
+@media (max-height:520px) and (min-width:600px){
+  .sim{display:grid;grid-template-columns:minmax(220px,42%) 1fr;column-gap:16px;align-content:start}
+  .sim .court-box{grid-column:1;grid-row:1 / span 4;height:auto;min-height:260px}
+  .sim > :not(.court-box){grid-column:2}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <nav class="langs" aria-label="Language">
+      <button data-lang="en" lang="en">EN</button>
+      <button data-lang="es" lang="es">ES</button>
+      <button data-lang="pt" lang="pt">PT</button>
+      <button data-lang="de" lang="de">DE</button>
+      <button data-lang="fr" lang="fr">FR</button>
+      <button data-lang="it" lang="it">IT</button>
+    </nav>
+  </div>
+
+  <p class="for" data-i="rFor"></p>
+  <h1 data-off="kServe" data-on="kBoth"></h1>
+  <p class="lede" data-off="sLede" data-on="sLedeB"></p>
+  <p data-off="kServeT" data-on="kBothT"></p>
+
+  <h2 data-i="eH"></h2>
+  <p data-i="eWho"></p>
+  <p class="lede" data-i="eRule"></p>
+  <div class="card flip" id="flip"></div>
+  <p class="why" data-i="eWhy"></p>
+
+  <h2 data-i="cH"></h2>
+  <div class="glance">
+    <h3 data-off="kServe" data-on="kBoth"></h3>
+    <ul id="glance"></ul>
+    <p class="note" data-i="cNote"></p>
+  </div>
+
+  <h2 data-i="rTry"></h2>
+  <section class="card sim" id="sim">
+    <p class="kind" data-off="kServe" data-on="kBoth"></p>
+    <div class="facts">
+      <div><small data-i="rScore"></small><span id="par"></span></div>
+      <div><small data-i="rServing"></small><span class="srv" id="srv"></span></div>
+    </div>
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="court-box" id="court"></div>
+    <div class="act">
+      <p id="tally"></p>
+      <button class="primary" id="next" data-i="next" hidden></button>
+    </div>
+  </section>
+
+  <button class="switch" id="returns" role="switch" aria-checked="false">
+    <span><span data-i="swLabel"></span><small data-off="swOff" data-on="swOn"></small></span><i></i>
+  </button>
+  <a class="btn full" href="/stacking/" data-keep-lang data-i="toFull"></a>
+</main>
+
+<script src="/shared.js"></script>
+<script>
+(function(){
+"use strict";
+var PB = window.PB, t = PB.t;
+function el(id){ return document.getElementById(id); }
+
+var flip = PB.mountFlip(el("flip"));
+PB.mountSituations(el("glance"), true);
+
+/* ---------- game ----------
+   Questions are dealt by case, so every case comes up at the start. Each one is a position from a
+   real random game. A case you miss comes back two questions later. */
+var EVENS = ["evenA","evenB","evenThem"], WHY = { oddA:"x2", oddB:"x3", oddThem:"x4", oddThemA:"x5", oddThemB:"x6" };
+var returns = false, deck, st, kind, guess = "", slid = false, timer = null, tally = { r:0, n:0 }, streak = 0;
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function odds(){ return returns ? ["oddA","oddB","oddThemA","oddThemB"] : ["oddA","oddB","oddThem"]; }
+function plan(s){ return PB.stackPlan(s, returns); }
+/* Who returns only matters when returns are stacked too. */
+function kindOf(s){
+  var odd = s.us % 2 === 1;
+  return (odd ? "odd" : "even") + (s.serving==="us" ? s.server : "Them" + (odd && returns ? plan(s).active : ""));
+}
+function position(k){
+  for(var s = PB.fresh();;){
+    s = PB.step(s, Math.random() < .5 ? "us" : "them").st;
+    if(s.done) s = PB.fresh();
+    else if(kindOf(s) === k) return s;
+  }
+}
+function deal(){
+  if(!deck.length) deck = shuffle(EVENS.concat(odds()));
+  /* The same case twice in a row would only repeat the answer just shown. */
+  if(deck.length > 1 && deck[0] === kind) deck.push(deck.shift());
+  kind = deck.shift(); st = position(kind); guess = ""; slid = false;
+}
+function restart(){
+  clearTimeout(timer);
+  tally = { r:0, n:0 }; streak = 0; kind = "";
+  deck = [shuffle(EVENS.slice())[0]].concat(shuffle(odds()));
+  deal();
+}
+restart();
+
+var court = PB.mountStackCourt(el("court"), function(spot){
+  if(guess) return;
+  guess = spot; tally.n++;
+  if(spot === plan(st).pre.A){ tally.r++; streak++; }
+  else { streak = 0; deck.splice(2, 0, kind); }
+  update(el("next"));
+  /* Show the starting spot first, then the move. */
+  timer = setTimeout(function(){ slid = true; render(); }, 1400);
+});
+
+function render(){
+  var p = plan(st), k = p.odd ? "odd" : "even", ok = guess === p.pre.A;
+  el("par").innerHTML = '<span class="tag '+k+'">'+st.us+" "+t(k)+"</span>";
+  el("srv").textContent = t(st.serving==="them" ? "them" : st.server==="A" ? "pEven" : "pOdd");
+  el("say").innerHTML = guess ? '<b class="'+(ok ? "ok" : "bad")+'">'+t(ok ? "sYes" : "qWrong")+"</b> "+t(WHY[kind] || "x1") : (returns && st.serving==="them" ? t(p.active==="A" ? "rToYou" : "rToMate") + " " : "") + t("askE");
+  court.draw(st, p, { ask:!guess, slid:slid, guess:guess, trail:true });
+  el("next").hidden = !guess;
+  PB.modeText(returns);
+  el("tally").hidden = !!guess;
+  el("tally").textContent = tally.n ? t("qScore", tally) + (streak > 1 ? " · " + t("qStreak",{n:streak}) : "") : t("sHint");
+}
+function update(focusOn){
+  render();
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try{ el("sim").scrollIntoView({block:"nearest", behavior:calm ? "auto" : "smooth"}); }catch(e){}
+  try{ focusOn.focus({preventScroll:true}); }catch(e){}
+}
+el("next").onclick = function(){ clearTimeout(timer); deal(); update(court.svg.querySelector('[data-spot="left"]')); };
+/* Every visit starts on serve-only. Switching starts a new round. */
+el("returns").onclick = function(){ returns = !returns; restart(); render(); };
+
+PB.initLang(function(){ flip(); render(); });
+})();
+</script>
+</body>
+</html>

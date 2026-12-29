@@ -29,8 +29,8 @@ h2{font-size:2rem;margin:48px 0 12px}
 .mine{text-align:right}
 .mine .tag{font-size:1.3rem;margin:3px 0 0;padding:2px 10px}
 .say{margin:0;min-height:3.9em;font-size:1rem;line-height:1.3;font-weight:600}
-/* French and Italian run to a fourth line on the narrowest phones. */
-@media (max-width:389px){ .say:lang(fr),.say:lang(it){min-height:5.2em} }
+/* These run to a fourth line on the narrowest phones. */
+@media (max-width:389px){ .say:lang(de),.say:lang(fr),.say:lang(it){min-height:5.2em} }
 .say b.ok{color:var(--ok)}
 .say b.bad{color:var(--bad)}
 
@@ -41,16 +41,8 @@ h2{font-size:2rem;margin:48px 0 12px}
 .acts p{margin:0;align-self:center;text-align:center;color:var(--muted);font-weight:500}
 .acts [hidden]{display:none}
 
-.name{font:800 14px "Barlow Condensed",sans-serif;fill:#fff;stroke:#13261C;stroke-width:3px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
-.spot{cursor:pointer;outline:none}
-.spot text{font:800 20px "Barlow Condensed",sans-serif;fill:#fff;text-anchor:middle}
-.spot .name{font-size:14px}
-.spot:focus-visible rect{stroke:var(--ball);stroke-width:3}
-.miss{transition:none}
-
-.cheat{list-style:none;padding:0;margin:0 0 14px}
-.cheat li{padding:12px 0;border-top:1px solid var(--line)}
-.cheat b{display:block;font-weight:600}
+.btn.next{margin-top:12px}
+.why{margin-top:12px}
 
 /* Short and wide (a phone on its side): court on the left, everything else beside it. */
 @media (max-height:520px){
@@ -59,7 +51,7 @@ h2{font-size:2rem;margin:48px 0 12px}
 }
 @media (max-height:520px) and (min-width:600px){
   .sim{display:grid;grid-template-columns:minmax(220px,42%) 1fr;column-gap:16px;align-content:start}
-  .sim .court-box{grid-column:1;grid-row:1 / span 4;height:auto;min-height:0}
+  .sim .court-box{grid-column:1;grid-row:1 / span 5;height:auto;min-height:0}
   .sim > :not(.court-box){grid-column:2}
 }
 </style>
@@ -79,10 +71,19 @@ h2{font-size:2rem;margin:48px 0 12px}
   </div>
 
   <h1 data-i="sH1"></h1>
-  <p class="lede" data-i="sLede"></p>
+  <p class="lede" data-off="sLede" data-on="sLedeB"></p>
   <p data-i="sWhat"></p>
+  <p><b data-off="kServe" data-on="kBoth"></b><br><span data-off="kServeT" data-on="kBothT"></span></p>
 
+  <h2 data-i="eH"></h2>
+  <p data-i="eWho"></p>
+  <p class="lede" data-i="eRule"></p>
+  <div class="card flip" id="flip"></div>
+  <p class="why" data-i="eWhy"></p>
+
+  <h2 data-i="sMode"></h2>
   <section class="card sim" id="sim">
+    <p class="kind" data-off="kServe" data-on="kBoth"></p>
     <div class="seg" role="group" data-ia="sMode">
       <button id="mSee" data-i="sSee"></button>
       <button id="mPlay" data-i="sPlay"></button>
@@ -93,7 +94,7 @@ h2{font-size:2rem;margin:48px 0 12px}
         <div class="call" id="call"></div>
       </div>
       <div class="mine">
-        <div class="call-label" data-i="sYour"></div>
+        <div class="call-label" data-i="rScore"></div>
         <span id="par"></span>
       </div>
     </div>
@@ -102,27 +103,24 @@ h2{font-size:2rem;margin:48px 0 12px}
     <div class="acts" id="acts">
       <p class="wide" id="tally"></p>
       <button class="primary wide" id="go"></button>
-      <button class="primary" id="winUs" data-i="winUs"></button>
-      <button id="winThem" data-i="winThem"></button>
+      <button class="primary" id="winUs" data-i="bWe"></button>
+      <button id="winThem" data-i="bThey"></button>
     </div>
   </section>
 
-  <h2 data-i="sWhen"></h2>
-  <div class="seg" role="group" data-ia="sWhen">
-    <button id="onServe" data-i="sOnServe"></button>
-    <button id="every" data-i="sEvery"></button>
+  <button class="switch" id="returns" role="switch" aria-checked="false">
+    <span><span data-i="swLabel"></span><small data-off="swOff" data-on="swOn"></small></span><i></i>
+  </button>
+
+  <h2 data-i="cH"></h2>
+  <div class="glance">
+    <h3 data-off="kServe" data-on="kBoth"></h3>
+    <ul id="glance"></ul>
+    <p class="note" data-i="cNote"></p>
   </div>
 
-  <h2 data-i="sShort"></h2>
-  <ul class="cheat">
-    <li><b data-i="c1"></b><span data-i="c1t"></span></li>
-    <li><b data-i="c2"></b><span data-i="c2t"></span></li>
-    <li><b data-i="c3"></b><span data-i="c3t"></span></li>
-    <li><b data-i="c4"></b><span id="c4t"></span></li>
-  </ul>
-  <p class="muted" data-i="cNote"></p>
-
-  <a class="btn" href="/quiz/" data-keep-lang data-i="toQuiz"></a>
+  <a class="btn next" href="/right/" data-keep-lang data-i="toRight"></a>
+  <a class="btn next" href="/quiz/" data-keep-lang data-i="toQuiz"></a>
 </main>
 
 <script src="/shared.js"></script>
@@ -132,36 +130,16 @@ h2{font-size:2rem;margin:48px 0 12px}
 var PB = window.PB, t = PB.t;
 function el(id){ return document.getElementById(id); }
 
-/* ---------- court: the shared one with room beside and behind it ---------- */
-var X = { left:70, right:170, offLeft:-14, offRight:254 };
-var SPOTS = [["left","spL",62],["right","spR",62],["offRight","spO",44]];
-var TOP = 200, H = 158, MID = 246;
-el("court").innerHTML =
-  '<svg viewBox="-48 0 336 366" role="group">'+
-  '<rect x="-48" width="336" height="366" rx="14" fill="var(--surround)"/>'+ PB.courtBase +
-  '<g id="them"><circle cx="70" cy="40" r="14" fill="var(--them)" stroke="#13261C" stroke-width="2.5"/>'+
-  '<circle cx="170" cy="40" r="14" fill="var(--them)" stroke="#13261C" stroke-width="2.5"/>'+
-  '<text class="name" x="120" y="45" data-i="them"></text></g>'+
-  '<g id="spots">'+ SPOTS.map(function(s){
-    var x = X[s[0]], w = s[0]==="offRight" ? 60 : 92, l = s[0]==="offRight" ? 224 : x - 46;
-    return '<g class="spot" data-spot="'+s[0]+'" tabindex="0" role="button" data-ia="'+s[1]+'">'+
-      '<rect x="'+l+'" y="'+TOP+'" width="'+w+'" height="'+H+'" rx="8" fill="rgba(255,255,255,.12)"/>'+
-      '<circle cx="'+x+'" cy="'+MID+'" r="19" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>'+
-      '<text x="'+x+'" y="'+(MID+7)+'">?</text><text class="name" x="'+x+'" y="'+(MID+38)+'" data-i="'+s[1]+'"></text></g>';
-  }).join("") +'</g>'+
-  '<g class="p miss" id="miss"><circle r="18" fill="none" stroke="#FF9C92" stroke-width="3" stroke-dasharray="4 4"/><path d="M-6 -6L6 6M6 -6L-6 6" stroke="#FF9C92" stroke-width="3" stroke-linecap="round"/></g>'+
-  '<g class="p" id="pB"><circle r="18" fill="#fff" stroke="#13261C"/><text class="name" y="32" data-i="sMate"></text></g>'+
-  '<g class="p" id="pA"><circle r="18" fill="var(--ball)" stroke="#13261C"/><text fill="#13261C" data-i="sMe"></text></g>'+
-  '<circle class="ball" id="ball" r="6" fill="var(--ball)" stroke="#13261C" stroke-width="1.5"/>'+
-  '</svg>';
-var svg = el("court").firstChild;
-function place(id, x, y){ el(id).style.transform = "translate("+x+"px,"+y+"px)"; }
-function show(id, on){ el(id).style.opacity = on ? 1 : 0; }
+var court = PB.mountStackCourt(el("court"), answer), svg = court.svg;
+var flip = PB.mountFlip(el("flip"));
+PB.mountSituations(el("glance"), false);
 
 /* ---------- state ----------
    phase: line (everyone lined up, or "where do you stand?" in the game), told (answered), slid (after the hit). */
 var st, ev = "", mode = "see", every = false, phase = "line", guess = "", tally = { r:0, n:0 };
-function restart(){ st = PB.fresh(); ev = ""; phase = "line"; tally = { r:0, n:0 }; }
+/* The game asks about either player. */
+var who = "A";
+function restart(){ st = PB.fresh(); ev = ""; phase = "line"; who = "A"; tally = { r:0, n:0 }; }
 restart();
 
 function words(p){
@@ -182,54 +160,31 @@ function sayIt(p){
   if(st.done) return t(st.us > st.them ? "sWin" : "sLose");
   if(phase==="slid") return after(p);
   if(phase==="told"){
-    var ok = guess === p.pre.A;
+    var ok = guess === p.pre[who];
     return '<b class="'+(ok ? "ok" : "bad")+'">'+t(ok ? "sYes" : "qWrong")+"</b> "+words(p);
   }
-  if(mode==="play") return lead(p) + (st.serving==="us" ? t(p.active==="A" ? "wYou" : "wMate") : t("theyServe")+".") + " " + t("sAsk");
+  if(mode==="play") return lead(p) + (st.serving==="us" ? t(p.active==="A" ? "wYou" : "wMate") : t("theyServe")+".") + " " + t(who==="A" ? "askE" : "askO");
   return lead(p) + words(p);
 }
-/* Before the hit: the server is behind the baseline, the receiver on it, the receiver's partner at the kitchen. */
-function yPre(p, who){ return st.serving==="us" ? 324 : (who===p.active ? 300 : 212); }
 
 function render(){
-  var p = PB.stackPlan(st, every), ask = mode==="play" && phase==="line" && !st.done, mine = st.serving==="us";
+  var p = PB.stackPlan(st, every), ask = mode==="play" && phase==="line" && !st.done;
   el("call").textContent = PB.callOf(st);
   el("par").innerHTML = '<span class="tag '+(p.odd ? "odd" : "even")+'">'+st.us+" "+t(p.odd ? "odd" : "even")+"</span>";
   el("say").innerHTML = sayIt(p);
 
-  /* While you choose, players vanish at once and move unseen. Fading and sliding would give the answer away. */
-  ["pA","pB","ball"].forEach(function(id){ el(id).style.transition = ask && (id !== "ball" || mine) ? "none" : ""; });
-  ["A","B"].forEach(function(who){
-    var slid = phase==="slid", pos = slid ? p.post[who] : p.pre[who];
-    place("p"+who, X[pos], slid ? (mine ? 284 : 212) : yPre(p, who));
-    show("p"+who, !ask);
-  });
-  var off = X[guess], wrong = phase==="told" && guess !== p.pre.A;
-  if(wrong) place("miss", off, MID);
-  show("miss", wrong);
-  el("spots").style.display = ask ? "" : "none";
-
-  /* Serves go diagonally: from x to the mirror image of x. */
-  var from = mine ? X[p.pre[p.active]] : (PB.sideOf(st, st.server)==="right" ? 70 : 170);
-  if(phase==="slid") place("ball", 240 - from, mine ? 70 : 262);
-  else place("ball", from + (mine ? 24 : 20), mine ? 312 : 48);
-  show("ball", !st.done && !(ask && mine));
+  court.draw(st, p, { ask:ask, slid:phase==="slid", who:who, guess:phase==="told" ? guess : "" });
 
   var over = st.done, one = over || (!ask && (phase!=="slid" || mode==="play"));
   el("tally").hidden = !ask;
   el("tally").textContent = tally.n ? t("qScore", tally) : t("sHint");
   el("go").hidden = !one;
-  el("go").textContent = t(over ? "bNew" : phase==="slid" ? "bNext" : mine ? "bServe" : "bTheirs");
+  el("go").textContent = t(over ? "bNew" : phase==="slid" ? "bNext" : st.serving==="us" ? "bServe" : "bTheirs");
   el("winUs").hidden = el("winThem").hidden = ask || one;
 
   el("mSee").setAttribute("aria-pressed", mode==="see");
   el("mPlay").setAttribute("aria-pressed", mode==="play");
-  el("onServe").setAttribute("aria-pressed", !every);
-  el("every").setAttribute("aria-pressed", every);
-  el("c4t").textContent = t(every ? "c4all" : "c4t");
-
-  var at = { left:"spL", right:"spR", offLeft:"spO", offRight:"spO" }, w = phase==="slid" ? p.post : p.pre;
-  svg.setAttribute("aria-label", ask ? t("sAsk") : t("sMe")+": "+t(at[w.A])+". "+t("sMate")+": "+t(at[w.B])+".");
+  PB.modeText(every);
 }
 
 /* Bring the whole card on screen, and keep keyboard focus on a button that is still there. */
@@ -241,34 +196,29 @@ function update(focusOn){
 }
 function rally(w){
   var was = st.serving, r = PB.step(st, w);
-  st = r.st; phase = "line"; guess = "";
+  st = r.st; phase = "line"; guess = ""; who = Math.random() < .5 ? "A" : "B";
   ev = r.ev==="point" ? (w==="us" ? "point" : "theirs") : r.ev==="second" ? "second" : was==="us" ? "out" : "in";
 }
 el("go").onclick = function(){
   if(st.done) restart();
   else if(phase==="slid") rally(Math.random() < .55 ? "us" : "them");
   else { phase = "slid"; update(mode==="see" ? el("winUs") : el("go")); return; }
-  update(el("go").hidden || mode==="play" ? svg.querySelector(".spot") : el("go"));
+  update(el("go").hidden || mode==="play" ? svg.querySelector('[data-spot="left"]') : el("go"));
 };
 el("winUs").onclick = function(){ rally("us"); update(el("go")); };
 el("winThem").onclick = function(){ rally("them"); update(el("go")); };
 function answer(spot){
   if(mode!=="play" || phase!=="line" || st.done) return;
   guess = spot; phase = "told"; tally.n++;
-  if(spot === PB.stackPlan(st, every).pre.A) tally.r++;
+  if(spot === PB.stackPlan(st, every).pre[who]) tally.r++;
   update(el("go"));
 }
-Array.prototype.forEach.call(svg.querySelectorAll(".spot"), function(g){
-  g.onclick = function(){ answer(g.getAttribute("data-spot")); };
-  g.onkeydown = function(e){ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); answer(g.getAttribute("data-spot")); } };
-});
 el("mSee").onclick = function(){ mode = "see"; restart(); update(); };
 el("mPlay").onclick = function(){ mode = "play"; restart(); update(); };
-/* Changing when to stack keeps the score and lines the rally up again. */
-el("onServe").onclick = function(){ every = false; phase = "line"; render(); };
-el("every").onclick = function(){ every = true; phase = "line"; render(); };
+/* Switching keeps the score and lines the rally up again. Every visit starts on serve-only. */
+el("returns").onclick = function(){ every = !every; phase = "line"; guess = ""; render(); };
 
-PB.initLang(render);
+PB.initLang(function(){ flip(); render(); });
 })();
 </script>
 </body>
