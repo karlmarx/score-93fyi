@@ -108,6 +108,9 @@ details.more li{margin-bottom:8px}
 
 @media (prefers-reduced-motion: reduce){ .p,.big,.ball,.start,.ghost,.ring,.aim{transition:none} }
 
+.tips p{margin:0 0 12px}
+.tips p:last-child{margin:0}
+
 /* the clay video */
 .clay{margin:14px 0 18px}
 .still{position:relative;display:block;width:100%;min-height:0;padding:0;overflow:hidden;cursor:pointer;aspect-ratio:840/472;border:3px solid var(--ink);border-radius:18px;background:#3D7F5A}
