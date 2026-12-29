@@ -1,4 +1,4 @@
-/* Shared by /, /quiz/ and /stacking/: colours, type, buttons, the card and the court. */
+/* Shared by /, /quiz/, /stacking/ and /right/: colours, type, buttons, the card and the court. */
 :root{
   --bg:#F1F5EE; --surface:#FFFFFF; --ink:#13261C; --muted:#4A5C52; --line:#D5DED6;
   --court:#2A5DA8; --kitchen:#22508F; --surround:#3E7D5A;
@@ -57,6 +57,46 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offs
 .ghost text{font:800 16px "Barlow Condensed",sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
 .side-tag{font:600 10px Barlow,sans-serif;fill:#fff;opacity:.85}
 
+/* The stacking court: names under the players, and the spots to choose from. */
+.name{font:800 14px "Barlow Condensed",sans-serif;fill:#fff;stroke:#13261C;stroke-width:3px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+.spot{cursor:pointer;outline:none}
+.spot text{font:800 20px "Barlow Condensed",sans-serif;fill:#fff;text-anchor:middle}
+.spot .name{font-size:14px}
+.spot:focus-visible rect{stroke:var(--ball);stroke-width:3}
+
+/* Serve-only or not: the reminder on the card, and the switch for stacking on returns too. */
+.kind{margin:0;font-size:.9rem;line-height:1.2;font-weight:600;text-align:center;color:var(--muted)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin-top:14px;padding:12px 14px;border-width:1px;text-align:left;line-height:1.25}
+.switch small{display:block;margin-top:2px;font-size:.9rem;font-weight:500;color:var(--muted)}
+.switch i{flex:none;width:50px;height:30px;border-radius:15px;border:2px solid var(--muted);position:relative}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:transform .2s}
+.switch[aria-checked="true"] i{background:var(--ink);border-color:var(--ink)}
+.switch[aria-checked="true"] i::after{background:var(--bg);transform:translateX(20px)}
+
+/* Even or odd: the score stepper and the two players swapping boxes. */
+.flip{display:grid;gap:10px;padding:14px}
+.flip-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.flip .call-label{font-size:.95rem;line-height:1.25;color:var(--muted)}
+.flip .stepper{display:flex;align-items:center;gap:8px;flex:none}
+.flip .stepper button{width:52px;padding:4px;font-size:1.5rem}
+.flip .num{font-size:2.4rem;min-width:2ch;text-align:center}
+.flip svg{display:block;width:100%;max-width:300px;margin:0 auto;border-radius:12px}
+.flip .now{margin:0;min-height:2.6em;line-height:1.3;font-weight:600}
+.big{transition:transform .6s cubic-bezier(.5,0,.2,1)}
+.big text{font:800 30px "Barlow Condensed",sans-serif;text-anchor:middle}
+
+/* The picture card: every situation on one phone screen, to look at or to screenshot. */
+.glance{border:3px solid var(--ink);border-radius:18px;padding:14px;background:var(--surface)}
+.glance h3{margin:0 0 8px;font:800 1.5rem/1.05 "Barlow Condensed",sans-serif}
+.glance ul{list-style:none;padding:0;margin:0}
+.glance li{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.glance li[hidden]{display:none}
+.glance svg{display:block;width:100%;border-radius:8px}
+.glance p{margin:0;line-height:1.25}
+.glance .when{font-size:.9rem;color:var(--muted);margin-bottom:3px}
+.glance .do{font-size:1rem;font-weight:600}
+.glance .note{margin-top:6px;font-size:.9rem;color:var(--muted)}
+
 details.more{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:12px 0}
 details.more summary{cursor:pointer;list-style:none;padding:14px 44px 14px 16px;font-weight:600;position:relative;min-height:48px}
 details.more summary::-webkit-details-marker{display:none}
@@ -66,4 +106,4 @@ details.more .body{padding:0 16px 14px}
 details.more ol{padding-left:1.2em;margin:0 0 14px}
 details.more li{margin-bottom:8px}
 
-@media (prefers-reduced-motion: reduce){ .p,.ball,.start,.ghost,.ring,.aim{transition:none} }
+@media (prefers-reduced-motion: reduce){ .p,.big,.ball,.start,.ghost,.ring,.aim{transition:none} }
