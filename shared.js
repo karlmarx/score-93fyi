@@ -4,12 +4,12 @@ window.PB = (function(){
 
 /* Original strings, one line per language. */
 var T = {
-en:{title:"Odd or even: where to stand in pickleball doubles",h1:"Your score tells you where to stand.",lede:"Even score: the player who started on the right is on the right. Odd: they're on the left.",check:"Check a score",q1:"Where's the player who started on the right?",right:"On the right",left:"On the left",q2:"Their team's score?",pick:"Pick a side.",ok:"Checks out",bad:"Doesn't match",must:"Has to be {need}. Try {opts}.",even:"even",odd:"odd",or:"or",see:"See it happen",callLabel:"Score call",youServe:"You serve",theyServe:"They serve",server:"server",yourRight:"your right",theirRight:"their right",aStart:"A started here",cStart:"C started here",winUs:"You win the rally",winThem:"They win the rally",watch:"Watch a game",pause:"Pause",reset:"Start over",init:"Tap who wins. Watch A.",mUs:"Your point. A and B swap.",mThem:"Their point. C and D swap.",mS1:"Server 1 lost. Partner serves. Nobody moves.",mOut:"Side out. Nobody moves.",mOver:"Game over. Tap for a new game.",mNew:"New game. You serve first, 0-0-2.",you:"You",them:"Them",isRight:"{p} is on the right",isLeft:"{p} is on the left",why:"Why",whyP:"You only swap when your team wins a point on its own serve. One point, one swap. Odd points, off your starting side.",whyNote:"The receiving team never moves.",pocket:"The pocket version",pk1:"Even: starter on the right.",pk2:"Odd: starter on the left.",pk3:"Each team, its own score.",EVEN:"EVEN",ODD:"ODD",mathT:"The proof (for nerds)",mathB:"<p>Let <i>s</i> be your team's score and <i>k</i> the number of times your team has swapped sides.</p><ol><li>Your team only scores on its own serve, and each of those points triggers exactly one swap. Nothing else triggers a swap. So <i>s</i> = <i>k</i>.</li><li>A swap σ is its own inverse: σ² = id. After <i>k</i> swaps you're at σ<sup>k</sup>(start).</li><li>So you're on your starting side ⇔ <i>k</i> ≡ 0 (mod 2) ⇔ <i>s</i> ≡ 0 (mod 2). ∎</li></ol><p><b>Corollary:</b> if position and score parity disagree, the score has been miscounted somewhere.</p><p class='muted'>The opponents' score and the server number (1 or 2) don't affect this. It holds for games to 11, 15 and 21, however long they run.</p>",simpleT:"The simple version",simpleB:"<p>You score, you switch. That's the only time you move. 🏃</p><p>Score is 1? You moved once. You're on the other side.<br>Score is 2? You moved twice. You're back home.<br>Score is 3? Once, twice, three times. Other side again.</p><p><b>Odd = other side. Even = home.</b></p><p class='muted'>A trick: hold up a finger every time you switch. The number of fingers is your score.</p>"},
-es:{title:"Par o impar: dónde pararse en dobles de pickleball",h1:"Su puntaje les dice dónde pararse.",lede:"Puntaje par: quien empezó a la derecha está a la derecha. Impar: a la izquierda.",check:"Revisar un puntaje",q1:"¿Dónde está quien empezó a la derecha?",right:"A la derecha",left:"A la izquierda",q2:"¿Y el puntaje de ese equipo?",pick:"Elige un lado.",ok:"Correcto",bad:"No coincide",must:"Tiene que ser {need}. Prueba {opts}.",even:"par",odd:"impar",or:"o",see:"Míralo en acción",callLabel:"Anuncio del puntaje",youServe:"Sacan ustedes",theyServe:"Sacan ellos",server:"sacador",yourRight:"la derecha de ustedes",theirRight:"la derecha de ellos",aStart:"A empezó aquí",cStart:"C empezó aquí",winUs:"Ustedes ganan la jugada",winThem:"Ellos ganan la jugada",watch:"Ver un partido",pause:"Pausa",reset:"Empezar de nuevo",init:"Toca quién gana. Fíjate en A.",mUs:"Punto de ustedes. A y B cambian de lado.",mThem:"Punto de ellos. C y D cambian de lado.",mS1:"El sacador 1 perdió. Saca su compañero. Nadie se mueve.",mOut:"Cambio de saque. Nadie se mueve.",mOver:"Fin del partido. Toca para jugar otro.",mNew:"Partido nuevo. Sacan ustedes primero, 0-0-2.",you:"Ustedes",them:"Ellos",isRight:"{p} está a la derecha",isLeft:"{p} está a la izquierda",why:"Por qué",whyP:"Solo cambian de lado cuando su equipo gana un punto con su propio saque. Un punto, un cambio. Puntaje impar: fuera de su lado inicial.",whyNote:"El equipo que recibe nunca se mueve.",pocket:"Versión de bolsillo",pk1:"Par: quien empezó, a la derecha.",pk2:"Impar: a la izquierda.",pk3:"Cada equipo, su propio puntaje.",EVEN:"PAR",ODD:"IMPAR",mathT:"La demostración (para nerds)",mathB:"<p>Sea <i>s</i> el puntaje de su equipo y <i>k</i> el número de veces que su equipo ha cambiado de lado.</p><ol><li>Su equipo solo anota con su propio saque, y cada uno de esos puntos provoca exactamente un cambio. Nada más provoca un cambio. Entonces <i>s</i> = <i>k</i>.</li><li>Un cambio σ es su propio inverso: σ² = id. Después de <i>k</i> cambios están en σ<sup>k</sup>(inicio).</li><li>Entonces están en su lado inicial ⇔ <i>k</i> ≡ 0 (mod 2) ⇔ <i>s</i> ≡ 0 (mod 2). ∎</li></ol><p><b>Corolario:</b> si la posición y la paridad del puntaje no coinciden, el puntaje se contó mal en algún momento.</p><p class='muted'>El puntaje del otro equipo y el número de sacador (1 o 2) no influyen aquí. Vale para partidos a 11, 15 y 21, duren lo que duren.</p>",simpleT:"La versión sencilla",simpleB:"<p>Anotan, cambian de lado. Es el único momento en que se mueven. 🏃</p><p>¿Puntaje 1? Cambiaron una vez. Están del otro lado.<br>¿Puntaje 2? Cambiaron dos veces. De vuelta en casa.<br>¿Puntaje 3? Una, dos, tres veces. Otra vez del otro lado.</p><p><b>Impar = otro lado. Par = casa.</b></p><p class='muted'>Un truco: levanten un dedo cada vez que cambien de lado. El número de dedos es su puntaje.</p>"},
-pt:{title:"Par ou ímpar: onde ficar nas duplas de pickleball",h1:"A pontuação de vocês diz onde ficar.",lede:"Pontuação par: quem começou na direita está na direita. Ímpar: na esquerda.",check:"Conferir uma pontuação",q1:"Onde está quem começou na direita?",right:"Na direita",left:"Na esquerda",q2:"E a pontuação dessa dupla?",pick:"Escolha um lado.",ok:"Confere",bad:"Não confere",must:"Tem que ser {need}. Tente {opts}.",even:"par",odd:"ímpar",or:"ou",see:"Veja na prática",callLabel:"Anúncio do placar",youServe:"Vocês sacam",theyServe:"Eles sacam",server:"sacador",yourRight:"a direita de vocês",theirRight:"a direita deles",aStart:"A começou aqui",cStart:"C começou aqui",winUs:"Vocês ganham o rali",winThem:"Eles ganham o rali",watch:"Ver um jogo",pause:"Pausar",reset:"Recomeçar",init:"Toque em quem ganha. Fique de olho no jogador A.",mUs:"Ponto de vocês. A e B trocam de lado.",mThem:"Ponto deles. C e D trocam de lado.",mS1:"O sacador 1 perdeu. O parceiro saca. Ninguém se move.",mOut:"Troca de saque. Ninguém se move.",mOver:"Fim de jogo. Toque para jogar de novo.",mNew:"Novo jogo. Vocês sacam primeiro, 0-0-2.",you:"Vocês",them:"Eles",isRight:"{p} está na direita",isLeft:"{p} está na esquerda",why:"Por quê",whyP:"Vocês só trocam de lado quando a dupla ganha um ponto no próprio saque. Um ponto, uma troca. Pontuação ímpar: fora do lado inicial.",whyNote:"A dupla que recebe nunca se move.",pocket:"Versão de bolso",pk1:"Par: quem começou, na direita.",pk2:"Ímpar: na esquerda.",pk3:"Cada dupla, a sua pontuação.",EVEN:"PAR",ODD:"ÍMPAR",mathT:"A prova (para nerds)",mathB:"<p>Seja <i>s</i> a pontuação da dupla de vocês e <i>k</i> o número de vezes que a dupla trocou de lado.</p><ol><li>A dupla só pontua no próprio saque, e cada um desses pontos causa exatamente uma troca. Nada mais causa uma troca. Logo <i>s</i> = <i>k</i>.</li><li>Uma troca σ é a própria inversa: σ² = id. Depois de <i>k</i> trocas, vocês estão em σ<sup>k</sup>(início).</li><li>Logo vocês estão no lado inicial ⇔ <i>k</i> ≡ 0 (mod 2) ⇔ <i>s</i> ≡ 0 (mod 2). ∎</li></ol><p><b>Corolário:</b> se a posição e a paridade da pontuação não batem, a pontuação foi contada errado em algum momento.</p><p class='muted'>A pontuação da outra dupla e o número do sacador (1 ou 2) não influenciam aqui. Vale para jogos até 11, 15 e 21, durem o quanto durarem.</p>",simpleT:"A versão simples",simpleB:"<p>Pontuou, trocou de lado. É o único momento em que vocês se movem. 🏃</p><p>Pontuação 1? Trocaram uma vez. Estão do outro lado.<br>Pontuação 2? Trocaram duas vezes. De volta para casa.<br>Pontuação 3? Uma, duas, três vezes. Do outro lado de novo.</p><p><b>Ímpar = outro lado. Par = casa.</b></p><p class='muted'>Uma dica: levantem um dedo a cada troca de lado. O número de dedos é a pontuação de vocês.</p>"},
-de:{title:"Gerade oder ungerade: Wo stehst du im Pickleball-Doppel?",h1:"Euer Spielstand zeigt, wo ihr steht.",lede:"Gerader Spielstand: Wer rechts angefangen hat, steht rechts. Ungerade: links.",check:"Spielstand prüfen",q1:"Wo steht, wer rechts angefangen hat?",right:"Rechts",left:"Links",q2:"Spielstand dieses Teams?",pick:"Wähle eine Seite.",ok:"Stimmt",bad:"Passt nicht",must:"Muss {need} sein. Vielleicht {opts}?",even:"gerade",odd:"ungerade",or:"oder",see:"So funktioniert es",callLabel:"Ansage",youServe:"Ihr schlagt auf",theyServe:"Gegner schlagen auf",server:"Aufschlag",yourRight:"eure rechte Seite",theirRight:"ihre rechte Seite",aStart:"A hat hier angefangen",cStart:"C hat hier angefangen",winUs:"Ihr gewinnt den Ballwechsel",winThem:"Gegner gewinnen den Ballwechsel",watch:"Spiel ansehen",pause:"Pause",reset:"Neu starten",init:"Tippe, wer gewinnt. Achte auf A.",mUs:"Euer Punkt. A und B tauschen.",mThem:"Punkt für die Gegner. C und D tauschen.",mS1:"Aufschlag 1 verloren. Partner schlägt auf. Niemand bewegt sich.",mOut:"Side Out. Niemand bewegt sich.",mOver:"Spiel vorbei. Tippe für ein neues Spiel.",mNew:"Neues Spiel. Ihr schlagt zuerst auf, 0-0-2.",you:"Ihr",them:"Gegner",isRight:"{p} steht rechts",isLeft:"{p} steht links",why:"Warum",whyP:"Ihr tauscht nur, wenn euer Team bei eigenem Aufschlag punktet. Ein Punkt, ein Tausch. Ungerade Punktzahl: weg von der Startseite.",whyNote:"Das annehmende Team bewegt sich nie.",pocket:"Für die Hosentasche",pk1:"Gerade: Starter rechts.",pk2:"Ungerade: Starter links.",pk3:"Jedes Team zählt für sich.",EVEN:"GERADE",ODD:"UNGER.",mathT:"Der Beweis (für Nerds)",mathB:"<p>Sei <i>s</i> euer Spielstand und <i>k</i> die Anzahl eurer Seitenwechsel.</p><ol><li>Ihr punktet nur bei eigenem Aufschlag, und jeder dieser Punkte löst genau einen Wechsel aus. Sonst nichts. Also <i>s</i> = <i>k</i>.</li><li>Ein Wechsel σ ist selbstinvers: σ² = id. Nach <i>k</i> Wechseln steht ihr bei σ<sup>k</sup>(Start).</li><li>Also: Startseite ⇔ <i>k</i> ≡ 0 (mod 2) ⇔ <i>s</i> ≡ 0 (mod 2). ∎</li></ol><p><b>Korollar:</b> Passen Position und Parität nicht zusammen, wurde der Spielstand irgendwo falsch gezählt.</p><p class='muted'>Der Spielstand der Gegner und die Aufschlagnummer (1 oder 2) spielen dafür keine Rolle. Gilt für Spiele bis 11, 15 und 21, egal wie lange sie dauern.</p>",simpleT:"Die einfache Version",simpleB:"<p>Ihr macht einen Punkt, ihr tauscht. Nur dann bewegt ihr euch. 🏃</p><p>Spielstand 1? Einmal getauscht. Ihr steht auf der anderen Seite.<br>Spielstand 2? Zweimal getauscht. Wieder zu Hause.<br>Spielstand 3? Eins, zwei, drei. Wieder drüben.</p><p><b>Ungerade = andere Seite. Gerade = zu Hause.</b></p><p class='muted'>Ein Trick: Bei jedem Wechsel einen Finger heben. Die Zahl der Finger ist euer Spielstand.</p>"},
-fr:{title:"Pair ou impair : où se placer au pickleball en double",h1:"Votre score vous dit où vous placer.",lede:"Score pair : le joueur qui a commencé à droite est à droite. Impair : à gauche.",check:"Vérifier un score",q1:"Où est le joueur qui a commencé à droite ?",right:"À droite",left:"À gauche",q2:"Score de son équipe ?",pick:"Choisissez un côté.",ok:"C'est juste",bad:"Ça ne colle pas",must:"Il doit être {need}. Essayez {opts}.",even:"pair",odd:"impair",or:"ou",see:"En action",callLabel:"Annonce du score",youServe:"Vous servez",theyServe:"Ils servent",server:"serveur",yourRight:"votre droite",theirRight:"leur droite",aStart:"A a commencé ici",cStart:"C a commencé ici",winUs:"Vous gagnez l'échange",winThem:"Ils gagnent l'échange",watch:"Voir une partie",pause:"Pause",reset:"Recommencer",init:"Touchez qui gagne. Regardez A.",mUs:"Votre point. A et B changent de côté.",mThem:"Leur point. C et D changent de côté.",mS1:"Le serveur 1 perd. Son partenaire sert. Personne ne bouge.",mOut:"Changement de service. Personne ne bouge.",mOver:"Partie terminée. Touchez pour rejouer.",mNew:"Nouvelle partie. Vous servez en premier, 0-0-2.",you:"Vous",them:"Eux",isRight:"{p} est à droite",isLeft:"{p} est à gauche",why:"Pourquoi",whyP:"Vous ne changez de côté que lorsque votre équipe marque sur son propre service. Un point, un changement. Score impair : hors de votre côté de départ.",whyNote:"L'équipe qui reçoit ne bouge jamais.",pocket:"Version de poche",pk1:"Pair : joueur de départ à droite.",pk2:"Impair : joueur de départ à gauche.",pk3:"Chaque équipe, son propre score.",EVEN:"PAIR",ODD:"IMPAIR",mathT:"La preuve (pour les matheux)",mathB:"<p>Soit <i>s</i> le score de votre équipe et <i>k</i> le nombre de changements de côté.</p><ol><li>Votre équipe ne marque que sur son propre service, et chacun de ces points provoque exactement un changement. Rien d'autre. Donc <i>s</i> = <i>k</i>.</li><li>Un changement σ est son propre inverse : σ² = id. Après <i>k</i> changements, vous êtes en σ<sup>k</sup>(départ).</li><li>Donc côté de départ ⇔ <i>k</i> ≡ 0 (mod 2) ⇔ <i>s</i> ≡ 0 (mod 2). ∎</li></ol><p><b>Corollaire :</b> si position et parité ne concordent pas, le score a été mal compté quelque part.</p><p class='muted'>Le score adverse et le numéro du serveur (1 ou 2) ne jouent aucun rôle ici. Valable pour les parties en 11, 15 et 21, quelle que soit leur durée.</p>",simpleT:"La version simple",simpleB:"<p>Vous marquez, vous changez de côté. C'est le seul moment où vous bougez. 🏃</p><p>Score 1 ? Un changement. Vous êtes de l'autre côté.<br>Score 2 ? Deux changements. Retour à la maison.<br>Score 3 ? Un, deux, trois. De nouveau en face.</p><p><b>Impair = autre côté. Pair = maison.</b></p><p class='muted'>Une astuce : levez un doigt à chaque changement de côté. Le nombre de doigts, c'est votre score.</p>"},
-it:{title:"Pari o dispari: dove stare nel pickleball in doppio",h1:"Il vostro punteggio vi dice dove stare.",lede:"Punteggio pari: chi ha iniziato a destra è a destra. Dispari: a sinistra.",check:"Controlla un punteggio",q1:"Dov'è il giocatore che ha iniziato a destra?",right:"A destra",left:"A sinistra",q2:"Punteggio della sua squadra?",pick:"Scegli un lato.",ok:"Corretto",bad:"Non torna",must:"Deve essere {need}. Prova {opts}.",even:"pari",odd:"dispari",or:"o",see:"Guardalo in azione",callLabel:"Chiamata del punteggio",youServe:"Servite voi",theyServe:"Servono loro",server:"battitore",yourRight:"la vostra destra",theirRight:"la loro destra",aStart:"A ha iniziato qui",cStart:"C ha iniziato qui",winUs:"Vincete lo scambio",winThem:"Vincono lo scambio",watch:"Guarda una partita",pause:"Pausa",reset:"Ricomincia",init:"Tocca chi vince. Guarda A.",mUs:"Punto vostro. A e B si scambiano.",mThem:"Punto loro. C e D si scambiano.",mS1:"Il battitore 1 perde. Serve il compagno. Nessuno si muove.",mOut:"Cambio servizio. Nessuno si muove.",mOver:"Partita finita. Tocca per ricominciare.",mNew:"Nuova partita. Servite per primi, 0-0-2.",you:"Voi",them:"Loro",isRight:"{p} è a destra",isLeft:"{p} è a sinistra",why:"Perché",whyP:"Vi scambiate solo quando la vostra squadra fa punto sul proprio servizio. Un punto, uno scambio. Punteggio dispari: fuori dal lato di partenza.",whyNote:"La squadra in risposta non si muove mai.",pocket:"Versione tascabile",pk1:"Pari: chi ha iniziato è a destra.",pk2:"Dispari: è a sinistra.",pk3:"Ogni squadra, il suo punteggio.",EVEN:"PARI",ODD:"DISPARI",mathT:"La dimostrazione (per i nerd)",mathB:"<p>Sia <i>s</i> il punteggio della vostra squadra e <i>k</i> il numero di cambi di lato.</p><ol><li>Fate punto solo sul vostro servizio, e ognuno di quei punti causa esattamente un cambio. Nient'altro. Quindi <i>s</i> = <i>k</i>.</li><li>Un cambio σ è l'inverso di sé stesso: σ² = id. Dopo <i>k</i> cambi siete in σ<sup>k</sup>(partenza).</li><li>Quindi lato di partenza ⇔ <i>k</i> ≡ 0 (mod 2) ⇔ <i>s</i> ≡ 0 (mod 2). ∎</li></ol><p><b>Corollario:</b> se posizione e parità non coincidono, il punteggio è stato contato male da qualche parte.</p><p class='muted'>Il punteggio avversario e il numero del battitore (1 o 2) qui non c'entrano. Vale per partite a 11, 15 e 21, di qualsiasi durata.</p>",simpleT:"La versione semplice",simpleB:"<p>Fate punto, cambiate lato. È l'unico momento in cui vi muovete. 🏃</p><p>Punteggio 1? Un cambio. Siete dall'altra parte.<br>Punteggio 2? Due cambi. Di nuovo a casa.<br>Punteggio 3? Uno, due, tre. Di nuovo dall'altra parte.</p><p><b>Dispari = altro lato. Pari = casa.</b></p><p class='muted'>Un trucco: alzate un dito a ogni cambio di lato. Il numero di dita è il vostro punteggio.</p>"}
+en:{h1:"Your score tells you where to stand.",lede:"Even score: the player who started on the right is on the right. Odd: they're on the left.",check:"Check a score",q1:"Where's the player who started on the right?",right:"On the right",left:"On the left",q2:"Their team's score?",pick:"Pick a side.",ok:"Checks out",bad:"Doesn't match",must:"Has to be {need}. Try {opts}.",even:"even",odd:"odd",or:"or",see:"See it happen",callLabel:"Score call",youServe:"You serve",theyServe:"They serve",server:"server",yourRight:"your right",theirRight:"their right",aStart:"A started here",cStart:"C started here",winUs:"You win the rally",winThem:"They win the rally",watch:"Watch a game",pause:"Pause",reset:"Start over",init:"Tap who wins. Watch A.",mUs:"Your point. A and B swap.",mThem:"Their point. C and D swap.",mS1:"Server 1 lost. Partner serves. Nobody moves.",mOut:"Side out. Nobody moves.",mOver:"Game over. Tap for a new game.",mNew:"New game. You serve first, 0-0-2.",you:"You",them:"Them",isRight:"{p} is on the right",isLeft:"{p} is on the left",why:"Why",whyP:"You only swap when your team wins a point on its own serve. One point, one swap. Odd points, off your starting side.",whyNote:"The receiving team never moves.",pocket:"The pocket version",pk1:"Even: starter on the right.",pk2:"Odd: starter on the left.",pk3:"Each team, its own score.",EVEN:"EVEN",ODD:"ODD",mathT:"The proof (for nerds)",mathB:"<p>Let <i>s</i> be your team's score and <i>k</i> the number of times your team has swapped sides.</p><ol><li>Your team only scores on its own serve, and each of those points triggers exactly one swap. Nothing else triggers a swap. So <i>s</i> = <i>k</i>.</li><li>A swap σ is its own inverse: σ² = id. After <i>k</i> swaps you're at σ<sup>k</sup>(start).</li><li>So you're on your starting side ⇔ <i>k</i> ≡ 0 (mod 2) ⇔ <i>s</i> ≡ 0 (mod 2). ∎</li></ol><p><b>Corollary:</b> if position and score parity disagree, the score has been miscounted somewhere.</p><p class='muted'>The opponents' score and the server number (1 or 2) don't affect this. It holds for games to 11, 15 and 21, however long they run.</p>",simpleT:"The simple version",simpleB:"<p>You score, you switch. That's the only time you move. 🏃</p><p>Score is 1? You moved once. You're on the other side.<br>Score is 2? You moved twice. You're back home.<br>Score is 3? Once, twice, three times. Other side again.</p><p><b>Odd = other side. Even = home.</b></p><p class='muted'>A trick: hold up a finger every time you switch. The number of fingers is your score.</p>"},
+es:{h1:"Su puntaje les dice dónde pararse.",lede:"Puntaje par: quien empezó a la derecha está a la derecha. Impar: a la izquierda.",check:"Revisar un puntaje",q1:"¿Dónde está quien empezó a la derecha?",right:"A la derecha",left:"A la izquierda",q2:"¿Y el puntaje de ese equipo?",pick:"Elige un lado.",ok:"Correcto",bad:"No coincide",must:"Tiene que ser {need}. Prueba {opts}.",even:"par",odd:"impar",or:"o",see:"Míralo en acción",callLabel:"Anuncio del puntaje",youServe:"Sacan ustedes",theyServe:"Sacan ellos",server:"sacador",yourRight:"la derecha de ustedes",theirRight:"la derecha de ellos",aStart:"A empezó aquí",cStart:"C empezó aquí",winUs:"Ustedes ganan la jugada",winThem:"Ellos ganan la jugada",watch:"Ver un partido",pause:"Pausa",reset:"Empezar de nuevo",init:"Toca quién gana. Fíjate en A.",mUs:"Punto de ustedes. A y B cambian de lado.",mThem:"Punto de ellos. C y D cambian de lado.",mS1:"El sacador 1 perdió. Saca su compañero. Nadie se mueve.",mOut:"Cambio de saque. Nadie se mueve.",mOver:"Fin del partido. Toca para jugar otro.",mNew:"Partido nuevo. Sacan ustedes primero, 0-0-2.",you:"Ustedes",them:"Ellos",isRight:"{p} está a la derecha",isLeft:"{p} está a la izquierda",why:"Por qué",whyP:"Solo cambian de lado cuando su equipo gana un punto con su propio saque. Un punto, un cambio. Puntaje impar: fuera de su lado inicial.",whyNote:"El equipo que recibe nunca se mueve.",pocket:"Versión de bolsillo",pk1:"Par: quien empezó, a la derecha.",pk2:"Impar: a la izquierda.",pk3:"Cada equipo, su propio puntaje.",EVEN:"PAR",ODD:"IMPAR",mathT:"La demostración (para nerds)",mathB:"<p>Sea <i>s</i> el puntaje de su equipo y <i>k</i> el número de veces que su equipo ha cambiado de lado.</p><ol><li>Su equipo solo anota con su propio saque, y cada uno de esos puntos provoca exactamente un cambio. Nada más provoca un cambio. Entonces <i>s</i> = <i>k</i>.</li><li>Un cambio σ es su propio inverso: σ² = id. Después de <i>k</i> cambios están en σ<sup>k</sup>(inicio).</li><li>Entonces están en su lado inicial ⇔ <i>k</i> ≡ 0 (mod 2) ⇔ <i>s</i> ≡ 0 (mod 2). ∎</li></ol><p><b>Corolario:</b> si la posición y la paridad del puntaje no coinciden, el puntaje se contó mal en algún momento.</p><p class='muted'>El puntaje del otro equipo y el número de sacador (1 o 2) no influyen aquí. Vale para partidos a 11, 15 y 21, duren lo que duren.</p>",simpleT:"La versión sencilla",simpleB:"<p>Anotan, cambian de lado. Es el único momento en que se mueven. 🏃</p><p>¿Puntaje 1? Cambiaron una vez. Están del otro lado.<br>¿Puntaje 2? Cambiaron dos veces. De vuelta en casa.<br>¿Puntaje 3? Una, dos, tres veces. Otra vez del otro lado.</p><p><b>Impar = otro lado. Par = casa.</b></p><p class='muted'>Un truco: levanten un dedo cada vez que cambien de lado. El número de dedos es su puntaje.</p>"},
+pt:{h1:"A pontuação de vocês diz onde ficar.",lede:"Pontuação par: quem começou na direita está na direita. Ímpar: na esquerda.",check:"Conferir uma pontuação",q1:"Onde está quem começou na direita?",right:"Na direita",left:"Na esquerda",q2:"E a pontuação dessa dupla?",pick:"Escolha um lado.",ok:"Confere",bad:"Não confere",must:"Tem que ser {need}. Tente {opts}.",even:"par",odd:"ímpar",or:"ou",see:"Veja na prática",callLabel:"Anúncio do placar",youServe:"Vocês sacam",theyServe:"Eles sacam",server:"sacador",yourRight:"a direita de vocês",theirRight:"a direita deles",aStart:"A começou aqui",cStart:"C começou aqui",winUs:"Vocês ganham o rali",winThem:"Eles ganham o rali",watch:"Ver um jogo",pause:"Pausar",reset:"Recomeçar",init:"Toque em quem ganha. Fique de olho no jogador A.",mUs:"Ponto de vocês. A e B trocam de lado.",mThem:"Ponto deles. C e D trocam de lado.",mS1:"O sacador 1 perdeu. O parceiro saca. Ninguém se move.",mOut:"Troca de saque. Ninguém se move.",mOver:"Fim de jogo. Toque para jogar de novo.",mNew:"Novo jogo. Vocês sacam primeiro, 0-0-2.",you:"Vocês",them:"Eles",isRight:"{p} está na direita",isLeft:"{p} está na esquerda",why:"Por quê",whyP:"Vocês só trocam de lado quando a dupla ganha um ponto no próprio saque. Um ponto, uma troca. Pontuação ímpar: fora do lado inicial.",whyNote:"A dupla que recebe nunca se move.",pocket:"Versão de bolso",pk1:"Par: quem começou, na direita.",pk2:"Ímpar: na esquerda.",pk3:"Cada dupla, a sua pontuação.",EVEN:"PAR",ODD:"ÍMPAR",mathT:"A prova (para nerds)",mathB:"<p>Seja <i>s</i> a pontuação da dupla de vocês e <i>k</i> o número de vezes que a dupla trocou de lado.</p><ol><li>A dupla só pontua no próprio saque, e cada um desses pontos causa exatamente uma troca. Nada mais causa uma troca. Logo <i>s</i> = <i>k</i>.</li><li>Uma troca σ é a própria inversa: σ² = id. Depois de <i>k</i> trocas, vocês estão em σ<sup>k</sup>(início).</li><li>Logo vocês estão no lado inicial ⇔ <i>k</i> ≡ 0 (mod 2) ⇔ <i>s</i> ≡ 0 (mod 2). ∎</li></ol><p><b>Corolário:</b> se a posição e a paridade da pontuação não batem, a pontuação foi contada errado em algum momento.</p><p class='muted'>A pontuação da outra dupla e o número do sacador (1 ou 2) não influenciam aqui. Vale para jogos até 11, 15 e 21, durem o quanto durarem.</p>",simpleT:"A versão simples",simpleB:"<p>Pontuou, trocou de lado. É o único momento em que vocês se movem. 🏃</p><p>Pontuação 1? Trocaram uma vez. Estão do outro lado.<br>Pontuação 2? Trocaram duas vezes. De volta para casa.<br>Pontuação 3? Uma, duas, três vezes. Do outro lado de novo.</p><p><b>Ímpar = outro lado. Par = casa.</b></p><p class='muted'>Uma dica: levantem um dedo a cada troca de lado. O número de dedos é a pontuação de vocês.</p>"},
+de:{h1:"Euer Spielstand zeigt, wo ihr steht.",lede:"Gerader Spielstand: Wer rechts angefangen hat, steht rechts. Ungerade: links.",check:"Spielstand prüfen",q1:"Wo steht, wer rechts angefangen hat?",right:"Rechts",left:"Links",q2:"Spielstand dieses Teams?",pick:"Wähle eine Seite.",ok:"Stimmt",bad:"Passt nicht",must:"Muss {need} sein. Vielleicht {opts}?",even:"gerade",odd:"ungerade",or:"oder",see:"So funktioniert es",callLabel:"Ansage",youServe:"Ihr schlagt auf",theyServe:"Gegner schlagen auf",server:"Aufschlag",yourRight:"eure rechte Seite",theirRight:"ihre rechte Seite",aStart:"A hat hier angefangen",cStart:"C hat hier angefangen",winUs:"Ihr gewinnt den Ballwechsel",winThem:"Gegner gewinnen den Ballwechsel",watch:"Spiel ansehen",pause:"Pause",reset:"Neu starten",init:"Tippe, wer gewinnt. Achte auf A.",mUs:"Euer Punkt. A und B tauschen.",mThem:"Punkt für die Gegner. C und D tauschen.",mS1:"Aufschlag 1 verloren. Partner schlägt auf. Niemand bewegt sich.",mOut:"Side Out. Niemand bewegt sich.",mOver:"Spiel vorbei. Tippe für ein neues Spiel.",mNew:"Neues Spiel. Ihr schlagt zuerst auf, 0-0-2.",you:"Ihr",them:"Gegner",isRight:"{p} steht rechts",isLeft:"{p} steht links",why:"Warum",whyP:"Ihr tauscht nur, wenn euer Team bei eigenem Aufschlag punktet. Ein Punkt, ein Tausch. Ungerade Punktzahl: weg von der Startseite.",whyNote:"Das annehmende Team bewegt sich nie.",pocket:"Für die Hosentasche",pk1:"Gerade: Starter rechts.",pk2:"Ungerade: Starter links.",pk3:"Jedes Team zählt für sich.",EVEN:"GERADE",ODD:"UNGER.",mathT:"Der Beweis (für Nerds)",mathB:"<p>Sei <i>s</i> euer Spielstand und <i>k</i> die Anzahl eurer Seitenwechsel.</p><ol><li>Ihr punktet nur bei eigenem Aufschlag, und jeder dieser Punkte löst genau einen Wechsel aus. Sonst nichts. Also <i>s</i> = <i>k</i>.</li><li>Ein Wechsel σ ist selbstinvers: σ² = id. Nach <i>k</i> Wechseln steht ihr bei σ<sup>k</sup>(Start).</li><li>Also: Startseite ⇔ <i>k</i> ≡ 0 (mod 2) ⇔ <i>s</i> ≡ 0 (mod 2). ∎</li></ol><p><b>Korollar:</b> Passen Position und Parität nicht zusammen, wurde der Spielstand irgendwo falsch gezählt.</p><p class='muted'>Der Spielstand der Gegner und die Aufschlagnummer (1 oder 2) spielen dafür keine Rolle. Gilt für Spiele bis 11, 15 und 21, egal wie lange sie dauern.</p>",simpleT:"Die einfache Version",simpleB:"<p>Ihr macht einen Punkt, ihr tauscht. Nur dann bewegt ihr euch. 🏃</p><p>Spielstand 1? Einmal getauscht. Ihr steht auf der anderen Seite.<br>Spielstand 2? Zweimal getauscht. Wieder zu Hause.<br>Spielstand 3? Eins, zwei, drei. Wieder drüben.</p><p><b>Ungerade = andere Seite. Gerade = zu Hause.</b></p><p class='muted'>Ein Trick: Bei jedem Wechsel einen Finger heben. Die Zahl der Finger ist euer Spielstand.</p>"},
+fr:{h1:"Votre score vous dit où vous placer.",lede:"Score pair : le joueur qui a commencé à droite est à droite. Impair : à gauche.",check:"Vérifier un score",q1:"Où est le joueur qui a commencé à droite ?",right:"À droite",left:"À gauche",q2:"Score de son équipe ?",pick:"Choisissez un côté.",ok:"C'est juste",bad:"Ça ne colle pas",must:"Il doit être {need}. Essayez {opts}.",even:"pair",odd:"impair",or:"ou",see:"En action",callLabel:"Annonce du score",youServe:"Vous servez",theyServe:"Ils servent",server:"serveur",yourRight:"votre droite",theirRight:"leur droite",aStart:"A a commencé ici",cStart:"C a commencé ici",winUs:"Vous gagnez l'échange",winThem:"Ils gagnent l'échange",watch:"Voir une partie",pause:"Pause",reset:"Recommencer",init:"Touchez qui gagne. Regardez A.",mUs:"Votre point. A et B changent de côté.",mThem:"Leur point. C et D changent de côté.",mS1:"Le serveur 1 perd. Son partenaire sert. Personne ne bouge.",mOut:"Changement de service. Personne ne bouge.",mOver:"Partie terminée. Touchez pour rejouer.",mNew:"Nouvelle partie. Vous servez en premier, 0-0-2.",you:"Vous",them:"Eux",isRight:"{p} est à droite",isLeft:"{p} est à gauche",why:"Pourquoi",whyP:"Vous ne changez de côté que lorsque votre équipe marque sur son propre service. Un point, un changement. Score impair : hors de votre côté de départ.",whyNote:"L'équipe qui reçoit ne bouge jamais.",pocket:"Version de poche",pk1:"Pair : joueur de départ à droite.",pk2:"Impair : joueur de départ à gauche.",pk3:"Chaque équipe, son propre score.",EVEN:"PAIR",ODD:"IMPAIR",mathT:"La preuve (pour les matheux)",mathB:"<p>Soit <i>s</i> le score de votre équipe et <i>k</i> le nombre de changements de côté.</p><ol><li>Votre équipe ne marque que sur son propre service, et chacun de ces points provoque exactement un changement. Rien d'autre. Donc <i>s</i> = <i>k</i>.</li><li>Un changement σ est son propre inverse : σ² = id. Après <i>k</i> changements, vous êtes en σ<sup>k</sup>(départ).</li><li>Donc côté de départ ⇔ <i>k</i> ≡ 0 (mod 2) ⇔ <i>s</i> ≡ 0 (mod 2). ∎</li></ol><p><b>Corollaire :</b> si position et parité ne concordent pas, le score a été mal compté quelque part.</p><p class='muted'>Le score adverse et le numéro du serveur (1 ou 2) ne jouent aucun rôle ici. Valable pour les parties en 11, 15 et 21, quelle que soit leur durée.</p>",simpleT:"La version simple",simpleB:"<p>Vous marquez, vous changez de côté. C'est le seul moment où vous bougez. 🏃</p><p>Score 1 ? Un changement. Vous êtes de l'autre côté.<br>Score 2 ? Deux changements. Retour à la maison.<br>Score 3 ? Un, deux, trois. De nouveau en face.</p><p><b>Impair = autre côté. Pair = maison.</b></p><p class='muted'>Une astuce : levez un doigt à chaque changement de côté. Le nombre de doigts, c'est votre score.</p>"},
+it:{h1:"Il vostro punteggio vi dice dove stare.",lede:"Punteggio pari: chi ha iniziato a destra è a destra. Dispari: a sinistra.",check:"Controlla un punteggio",q1:"Dov'è il giocatore che ha iniziato a destra?",right:"A destra",left:"A sinistra",q2:"Punteggio della sua squadra?",pick:"Scegli un lato.",ok:"Corretto",bad:"Non torna",must:"Deve essere {need}. Prova {opts}.",even:"pari",odd:"dispari",or:"o",see:"Guardalo in azione",callLabel:"Chiamata del punteggio",youServe:"Servite voi",theyServe:"Servono loro",server:"battitore",yourRight:"la vostra destra",theirRight:"la loro destra",aStart:"A ha iniziato qui",cStart:"C ha iniziato qui",winUs:"Vincete lo scambio",winThem:"Vincono lo scambio",watch:"Guarda una partita",pause:"Pausa",reset:"Ricomincia",init:"Tocca chi vince. Guarda A.",mUs:"Punto vostro. A e B si scambiano.",mThem:"Punto loro. C e D si scambiano.",mS1:"Il battitore 1 perde. Serve il compagno. Nessuno si muove.",mOut:"Cambio servizio. Nessuno si muove.",mOver:"Partita finita. Tocca per ricominciare.",mNew:"Nuova partita. Servite per primi, 0-0-2.",you:"Voi",them:"Loro",isRight:"{p} è a destra",isLeft:"{p} è a sinistra",why:"Perché",whyP:"Vi scambiate solo quando la vostra squadra fa punto sul proprio servizio. Un punto, uno scambio. Punteggio dispari: fuori dal lato di partenza.",whyNote:"La squadra in risposta non si muove mai.",pocket:"Versione tascabile",pk1:"Pari: chi ha iniziato è a destra.",pk2:"Dispari: è a sinistra.",pk3:"Ogni squadra, il suo punteggio.",EVEN:"PARI",ODD:"DISPARI",mathT:"La dimostrazione (per i nerd)",mathB:"<p>Sia <i>s</i> il punteggio della vostra squadra e <i>k</i> il numero di cambi di lato.</p><ol><li>Fate punto solo sul vostro servizio, e ognuno di quei punti causa esattamente un cambio. Nient'altro. Quindi <i>s</i> = <i>k</i>.</li><li>Un cambio σ è l'inverso di sé stesso: σ² = id. Dopo <i>k</i> cambi siete in σ<sup>k</sup>(partenza).</li><li>Quindi lato di partenza ⇔ <i>k</i> ≡ 0 (mod 2) ⇔ <i>s</i> ≡ 0 (mod 2). ∎</li></ol><p><b>Corollario:</b> se posizione e parità non coincidono, il punteggio è stato contato male da qualche parte.</p><p class='muted'>Il punteggio avversario e il numero del battitore (1 o 2) qui non c'entrano. Vale per partite a 11, 15 e 21, di qualsiasi durata.</p>",simpleT:"La versione semplice",simpleB:"<p>Fate punto, cambiate lato. È l'unico momento in cui vi muovete. 🏃</p><p>Punteggio 1? Un cambio. Siete dall'altra parte.<br>Punteggio 2? Due cambi. Di nuovo a casa.<br>Punteggio 3? Uno, due, tre. Di nuovo dall'altra parte.</p><p><b>Dispari = altro lato. Pari = casa.</b></p><p class='muted'>Un trucco: alzate un dito a ogni cambio di lato. Il numero di dita è il vostro punteggio.</p>"}
 };
 
 /* Strings added with the quiz. One key per line so they stay easy to diff and fix. */
@@ -18,7 +18,6 @@ en:{
   toQuiz:"Test yourself: scoring quiz →",
   qTitle:"Pickleball doubles scoring quiz",
   qH1:"Scoring quiz",
-  qBack:"← Odd or even",
   next:"Next",
   qRight:"Right.",
   qWrong:"Not quite.",
@@ -77,7 +76,6 @@ es:{
   toQuiz:"Ponte a prueba: quiz de puntaje →",
   qTitle:"Quiz de puntaje en dobles de pickleball",
   qH1:"Quiz de puntaje",
-  qBack:"← Par o impar",
   next:"Siguiente",
   qRight:"Correcto.",
   qWrong:"No exactamente.",
@@ -136,7 +134,6 @@ pt:{
   toQuiz:"Teste seus conhecimentos: quiz de pontuação →",
   qTitle:"Quiz de pontuação nas duplas de pickleball",
   qH1:"Quiz de pontuação",
-  qBack:"← Par ou ímpar",
   next:"Próxima",
   qRight:"Certo.",
   qWrong:"Não exatamente.",
@@ -195,7 +192,6 @@ de:{
   toQuiz:"Teste dich: Quiz zur Zählweise →",
   qTitle:"Quiz zur Zählweise im Pickleball-Doppel",
   qH1:"Quiz zur Zählweise",
-  qBack:"← Erklärung",
   next:"Weiter",
   qRight:"Richtig.",
   qWrong:"Nicht ganz.",
@@ -254,7 +250,6 @@ fr:{
   toQuiz:"Testez-vous : le quiz du score →",
   qTitle:"Quiz : compter les points au pickleball en double",
   qH1:"Quiz du score",
-  qBack:"← Explication",
   next:"Suivant",
   qRight:"Exact.",
   qWrong:"Pas tout à fait.",
@@ -313,7 +308,6 @@ it:{
   toQuiz:"Mettiti alla prova: quiz sul punteggio →",
   qTitle:"Quiz sul punteggio del pickleball in doppio",
   qH1:"Quiz sul punteggio",
-  qBack:"← Spiegazione",
   next:"Avanti",
   qRight:"Giusto.",
   qWrong:"Non proprio.",
@@ -372,7 +366,6 @@ it:{
 /* Strings for the stacking pages. The Even player started the game on the right, the Odd player on the left. */
 var STACK = {
 en:{
-  navStack:"Stacking →",
   toStack:"Learn stacking: which side now? →",
   toRight:"Right-side player? The simple page →",
   toFull:"All about stacking →",
@@ -476,7 +469,6 @@ en:{
   rToMate:"They serve to the Odd player."
 },
 es:{
-  navStack:"Stacking →",
   toStack:"Aprende stacking: ¿de qué lado ahora? →",
   toRight:"¿Juegas a la derecha? La página sencilla →",
   toFull:"Todo sobre el stacking →",
@@ -580,7 +572,6 @@ es:{
   rToMate:"Le sacan al jugador impar."
 },
 pt:{
-  navStack:"Stacking →",
   toStack:"Aprenda stacking: de que lado agora? →",
   toRight:"Joga na direita? A página simples →",
   toFull:"Tudo sobre stacking →",
@@ -684,7 +675,6 @@ pt:{
   rToMate:"Eles sacam no jogador ímpar."
 },
 de:{
-  navStack:"Stacking →",
   toStack:"Stacking lernen: Welche Seite jetzt? →",
   toRight:"Du spielst rechts? Die einfache Seite →",
   toFull:"Alles über Stacking →",
@@ -788,7 +778,6 @@ de:{
   rToMate:"Die Gegner schlagen auf Spieler Ungerade auf."
 },
 fr:{
-  navStack:"Stacking →",
   toStack:"Apprendre le stacking : quel côté ? →",
   toRight:"Vous jouez à droite ? La page simple →",
   toFull:"Tout sur le stacking →",
@@ -892,7 +881,6 @@ fr:{
   rToMate:"Ils servent sur le joueur impair."
 },
 it:{
-  navStack:"Stacking →",
   toStack:"Impara lo stacking: da che lato ora? →",
   toRight:"Giochi a destra? La pagina semplice →",
   toFull:"Tutto sullo stacking →",
@@ -996,7 +984,76 @@ it:{
   rToMate:"Servono sul giocatore dispari."
 }
 };
-[EXTRA, STACK].forEach(function(set){
+/* The homepage, which covers score sides and stacking equally. */
+var HOME = {
+en:{
+  title:"Score sides and stacking in pickleball doubles",
+  hH1:"Where do you stand?",
+  hLede:"In doubles, two things decide it: your score, and whether you stack.",
+  hSides:"Score sides",
+  hSidesT:"Your score says which side you are on.",
+  hStackT:"Line up on one side, then slide to your own.",
+  hSee:"See how",
+  hRight:"Right-side player",
+  qBack:"← Home"
+},
+es:{
+  title:"Lados según el puntaje y stacking en dobles de pickleball",
+  hH1:"¿Dónde te paras?",
+  hLede:"En dobles, dos cosas lo deciden: el puntaje y si hacen stacking.",
+  hSides:"Lados y puntaje",
+  hSidesT:"Tu puntaje dice de qué lado estás.",
+  hStackT:"Colóquense de un lado y luego cada uno va al suyo.",
+  hSee:"Ver cómo",
+  hRight:"Jugador derecho",
+  qBack:"← Inicio"
+},
+pt:{
+  title:"Lados pela pontuação e stacking nas duplas de pickleball",
+  hH1:"Onde você fica?",
+  hLede:"Nas duplas, duas coisas decidem: a pontuação e se vocês fazem stacking.",
+  hSides:"Lados e pontos",
+  hSidesT:"Sua pontuação diz de que lado você está.",
+  hStackT:"Fiquem do mesmo lado e depois cada um vai para o seu.",
+  hSee:"Ver como",
+  hRight:"Jogador da direita",
+  qBack:"← Início"
+},
+de:{
+  title:"Spielstand und Stacking im Pickleball-Doppel: Wo stehst du?",
+  hH1:"Wo stehst du?",
+  hLede:"Im Doppel entscheiden zwei Dinge: euer Spielstand und ob ihr Stacking spielt.",
+  hSides:"Seite nach Stand",
+  hSidesT:"Euer Spielstand zeigt, auf welcher Seite du stehst.",
+  hStackT:"Beide auf eine Seite, dann geht jeder auf seine.",
+  hSee:"So geht's",
+  hRight:"Rechte Seite",
+  qBack:"← Start"
+},
+fr:{
+  title:"Côtés selon le score et stacking au pickleball en double",
+  hH1:"Où vous placer ?",
+  hLede:"En double, deux choses décident : votre score, et si vous faites du stacking.",
+  hSides:"Côtés et score",
+  hSidesT:"Votre score dit de quel côté vous êtes.",
+  hStackT:"Placez-vous du même côté, puis chacun rejoint le sien.",
+  hSee:"Voir comment",
+  hRight:"Joueur de droite",
+  qBack:"← Accueil"
+},
+it:{
+  title:"Lati in base al punteggio e stacking nel pickleball in doppio",
+  hH1:"Dove ti metti?",
+  hLede:"Nel doppio decidono due cose: il punteggio e se fate stacking.",
+  hSides:"Lati e punteggio",
+  hSidesT:"Il punteggio dice da che lato stai.",
+  hStackT:"Mettetevi dallo stesso lato, poi ognuno va dal suo.",
+  hSee:"Guarda come",
+  hRight:"Lato destro",
+  qBack:"← Home"
+}
+};
+[EXTRA, STACK, HOME].forEach(function(set){
   Object.keys(set).forEach(function(l){ Object.keys(set[l]).forEach(function(k){ T[l][k] = set[l][k]; }); });
 });
 
@@ -1249,12 +1306,19 @@ var SITUATIONS = [
   { odd:true,  when:"rMate", whenB:"rMateB", n:3, both:true, A:[254,322], B:[170,322], toA:[166,246], toB:[70,262] },
   { odd:true,  when:"rThem", n:4, serveOnly:true, A:[70,290], B:[170,290] }
 ];
+function picture(c, solo){
+  return '<svg viewBox="-48 150 336 212" aria-hidden="true">'+HALF+
+    bigPlayer("B", c.B, solo)+bigPlayer("A", c.A)+(c.toB && !solo ? arrow(c.B, c.toB) : "")+(c.toA ? arrow(c.A, c.toA) : "")+'</svg>';
+}
+/* The homepage's two topic pictures: swapping sides on a point, and sliding out of a stack. */
+function topicPicture(topic){
+  return picture(topic==="stack" ? SITUATIONS[1] : { A:[170,290], B:[70,290], toA:[82,226], toB:[158,226] });
+}
 /* Fills a list with the picture card. solo: only what the Even player does. */
 function mountSituations(list, solo){
   list.innerHTML = SITUATIONS.map(function(c){
     var k = c.odd ? "odd" : "even", key = (solo ? "r" : "c") + c.n;
-    return '<li'+(c.serveOnly ? ' data-serve-only' : '')+'><svg viewBox="-48 150 336 212" aria-hidden="true">'+HALF+
-      bigPlayer("B", c.B, solo)+bigPlayer("A", c.A)+(c.toB && !solo ? arrow(c.B, c.toB) : "")+(c.toA ? arrow(c.A, c.toA) : "")+'</svg>'+
+    return '<li'+(c.serveOnly ? ' data-serve-only' : '')+'>'+picture(c, solo)+
       '<div><p class="when"><span class="tag '+k+'" data-i="'+k+'"></span> <span data-off="'+c.when+'" data-on="'+(c.whenB || c.when)+'"></span></p>'+
       '<p class="do" data-off="'+key+'" data-on="'+key+(c.both ? "b" : "")+'"></p></div></li>';
   }).join("");
@@ -1302,5 +1366,5 @@ function modeText(on){
   each('[role="switch"]', function(el){ el.setAttribute("aria-checked", on); });
 }
 
-return { t:t, initLang:initLang, partner:partner, teamOf:teamOf, other:other, fresh:fresh, copy:copy, sideOf:sideOf, callOf:callOf, step:step, stackPlan:stackPlan, courtBase:COURT_BASE, mountCourt:mountCourt, mountStackCourt:mountStackCourt, mountSituations:mountSituations, mountFlip:mountFlip, mountVideo:mountVideo, modeText:modeText };
+return { t:t, initLang:initLang, partner:partner, teamOf:teamOf, other:other, fresh:fresh, copy:copy, sideOf:sideOf, callOf:callOf, step:step, stackPlan:stackPlan, courtBase:COURT_BASE, mountCourt:mountCourt, mountStackCourt:mountStackCourt, mountSituations:mountSituations, topicPicture:topicPicture, mountFlip:mountFlip, mountVideo:mountVideo, modeText:modeText };
 })();

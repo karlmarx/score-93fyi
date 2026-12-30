@@ -2,7 +2,7 @@
 
 Odd or even: where to stand in pickleball doubles, plus a scoring quiz and a stacking trainer. Live at https://score.93.fyi. Static files, no build step. Vercel deploys `main`.
 
-- `/` (`index.html`): the odd-or-even explainer, the score checker and the rally simulator.
+- `/` (`index.html`): score sides and stacking side by side, then the odd-or-even explainer, the score checker and the rally simulator.
 - `/quiz/` (`quiz/index.html`): the scoring quiz. `?topic=points|call|serve|sides` opens on one topic.
 - `/stacking/` (`stacking/index.html`): stacking step by step, a "where do they stand?" game, an even/odd explainer and a picture card. The Even player started the game on the right, the Odd player on the left. Serve-only by default, with a switch for stacking on returns too.
 - `/right/` (`right/index.html`): serve-only stacking for the right-side player (the Even player), with the same switch. A few pictures and a game, made to be opened from a text.

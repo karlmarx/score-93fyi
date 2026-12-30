@@ -35,7 +35,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offs
 
 .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
 .navlink{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
-.navlinks{display:flex;gap:0 18px}
 .langs{display:flex;gap:6px;justify-content:flex-end;margin-left:auto}
 .langs button{min-height:44px;min-width:40px;padding:4px 8px;border-width:1px;font-size:.9rem;font-weight:600;border-radius:8px}
 .langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
