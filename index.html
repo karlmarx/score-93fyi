@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Odd or even: where to stand in pickleball doubles</title>
-<meta name="description" content="Pickleball doubles: your score tells you which side to stand on.">
+<title>Score sides and stacking in pickleball doubles</title>
+<meta name="description" content="Pickleball doubles: which side your score puts you on, and how stacking works.">
+<meta property="og:title" content="Score sides and stacking in pickleball doubles">
+<meta property="og:description" content="Which side your score puts you on, and how stacking works.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,6 +16,17 @@ main{max-width:560px;margin:0 auto;padding:16px 20px 64px}
 h1{font-size:clamp(2.6rem,11vw,3.6rem);margin:18px 0 14px}
 h2{font-size:2rem;margin:48px 0 12px}
 .lede{font-size:1.15rem;font-weight:600}
+
+/* Two topics, one tile each, always the same size. */
+.topbar{justify-content:flex-end}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topics .card{display:flex;flex-direction:column;gap:8px;padding:10px}
+.topics svg{display:block;width:100%;border-radius:10px}
+.topics h2{font-size:1.5rem;margin:2px 0 0}
+.topics p{flex:1;margin:0;font-size:.95rem;line-height:1.3}
+.topics .btn{padding:6px;font-size:.95rem;line-height:1.15;border-width:1px}
+.topics .go{background:var(--ink);color:var(--bg)}
+.topic{font-size:2.6rem;border-top:3px solid var(--ink);padding-top:18px;scroll-margin-top:8px}
 
 /* The simulator is one screen tall at most: score on top, court in the middle, buttons at the bottom. */
 .sim{display:flex;flex-direction:column;gap:8px;padding:12px;scroll-margin:8px;
@@ -62,10 +75,6 @@ h2{font-size:2rem;margin:48px 0 12px}
 <body>
 <main>
   <div class="topbar">
-    <div class="navlinks">
-      <a class="navlink" href="/quiz/" data-keep-lang>Quiz →</a>
-      <a class="navlink" href="/stacking/" data-keep-lang data-i="navStack"></a>
-    </div>
     <nav class="langs" aria-label="Language">
       <button data-lang="en" lang="en">EN</button>
       <button data-lang="es" lang="es">ES</button>
@@ -76,8 +85,29 @@ h2{font-size:2rem;margin:48px 0 12px}
     </nav>
   </div>
 
-  <h1 data-i="h1"></h1>
-  <p class="lede" data-i="lede"></p>
+  <h1 data-i="hH1"></h1>
+  <p class="lede" data-i="hLede"></p>
+
+  <div class="topics">
+    <section class="card">
+      <div id="picSides"></div>
+      <h2 data-i="hSides"></h2>
+      <p data-i="hSidesT"></p>
+      <a class="btn go" href="#sides" data-i="hSee"></a>
+      <a class="btn" href="/quiz/" data-keep-lang data-i="qH1"></a>
+    </section>
+    <section class="card">
+      <div id="picStack"></div>
+      <h2>Stacking</h2>
+      <p data-i="hStackT"></p>
+      <a class="btn go" href="/stacking/" data-keep-lang data-i="hSee"></a>
+      <a class="btn" href="/right/" data-keep-lang data-i="hRight"></a>
+    </section>
+  </div>
+
+  <h2 class="topic" id="sides" data-i="hSides"></h2>
+  <p class="lede" data-i="h1"></p>
+  <p data-i="lede"></p>
 
   <h2 data-i="check"></h2>
   <div class="card checker">
@@ -118,7 +148,6 @@ h2{font-size:2rem;margin:48px 0 12px}
     </div>
   </section>
   <p class="cta"><a class="btn" href="/quiz/" data-keep-lang data-i="toQuiz"></a></p>
-  <p class="cta"><a class="btn" href="/stacking/" data-keep-lang data-i="toStack"></a></p>
 
   <h2 data-i="why"></h2>
   <p data-i="whyP"></p>
@@ -148,6 +177,17 @@ h2{font-size:2rem;margin:48px 0 12px}
       <text x="22" y="62" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13" data-i="ODD"></text>
     </svg>
   </div>
+
+  <h2 class="topic" id="stacking">Stacking</h2>
+  <p class="lede" data-i="sLede"></p>
+  <p data-i="sWhat"></p>
+  <div class="glance">
+    <h3 data-i="kServe"></h3>
+    <ul id="glance"></ul>
+    <p class="note" data-i="cNote"></p>
+  </div>
+  <p class="cta"><a class="btn" href="/stacking/" data-keep-lang data-i="toStack"></a></p>
+  <p class="cta"><a class="btn" href="/right/" data-keep-lang data-i="toRight"></a></p>
 </main>
 
 <script src="/shared.js"></script>
@@ -155,6 +195,10 @@ h2{font-size:2rem;margin:48px 0 12px}
 (function(){
 var PB = window.PB, t = PB.t;
 function el(id){ return document.getElementById(id); }
+
+el("picSides").innerHTML = PB.topicPicture("sides");
+el("picStack").innerHTML = PB.topicPicture("stack");
+PB.mountSituations(el("glance"), false);
 
 /* ---------- simulator ---------- */
 var st = PB.fresh(), msgKeys = ["init"], timer = null;
@@ -224,7 +268,7 @@ sideL.onclick = function(){ side = "left"; check(); };
 el("minus").onclick = function(){ if(score>0) score--; check(); };
 el("plus").onclick = function(){ if(score<30) score++; check(); };
 
-PB.initLang(function(){ render(); check(); });
+PB.initLang(function(){ render(); check(); PB.modeText(false); });
 })();
 </script>
 </body>
